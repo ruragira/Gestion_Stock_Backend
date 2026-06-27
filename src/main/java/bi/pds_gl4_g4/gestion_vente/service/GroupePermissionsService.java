@@ -1,0 +1,108 @@
+package bi.pds_gl4_g4.gestion_vente.service;
+
+import bi.pds_gl4_g4.gestion_vente.domain.Groupe;
+import bi.pds_gl4_g4.gestion_vente.domain.GroupePermissions;
+import bi.pds_gl4_g4.gestion_vente.domain.Permission;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteGroupe;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeletePermission;
+import bi.pds_gl4_g4.gestion_vente.model.GroupePermissionsDTO;
+import bi.pds_gl4_g4.gestion_vente.repos.GroupePermissionsRepository;
+import bi.pds_gl4_g4.gestion_vente.repos.GroupeRepository;
+import bi.pds_gl4_g4.gestion_vente.repos.PermissionRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
+import java.util.List;
+import org.springframework.context.event.EventListener;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
+
+@Service
+public class GroupePermissionsService {
+
+    private final GroupePermissionsRepository groupePermissionsRepository;
+    private final GroupeRepository groupeRepository;
+    private final PermissionRepository permissionRepository;
+
+    public GroupePermissionsService(final GroupePermissionsRepository groupePermissionsRepository,
+            final GroupeRepository groupeRepository,
+            final PermissionRepository permissionRepository) {
+        this.groupePermissionsRepository = groupePermissionsRepository;
+        this.groupeRepository = groupeRepository;
+        this.permissionRepository = permissionRepository;
+    }
+
+    public List<GroupePermissionsDTO> findAll() {
+        final List<GroupePermissions> groupePermissionses = groupePermissionsRepository.findAll(Sort.by("id"));
+        return groupePermissionses.stream()
+                .map(groupePermissions -> mapToDTO(groupePermissions, new GroupePermissionsDTO()))
+                .toList();
+    }
+
+    public GroupePermissionsDTO get(final Integer id) {
+        return groupePermissionsRepository.findById(id)
+                .map(groupePermissions -> mapToDTO(groupePermissions, new GroupePermissionsDTO()))
+                .orElseThrow(NotFoundException::new);
+    }
+
+    public Integer create(final GroupePermissionsDTO groupePermissionsDTO) {
+        final GroupePermissions groupePermissions = new GroupePermissions();
+        mapToEntity(groupePermissionsDTO, groupePermissions);
+        return groupePermissionsRepository.save(groupePermissions).getId();
+    }
+
+    public void update(final Integer id, final GroupePermissionsDTO groupePermissionsDTO) {
+        final GroupePermissions groupePermissions = groupePermissionsRepository.findById(id)
+                .orElseThrow(NotFoundException::new);
+        mapToEntity(groupePermissionsDTO, groupePermissions);
+        groupePermissionsRepository.save(groupePermissions);
+    }
+
+    public void delete(final Integer id) {
+        final GroupePermissions groupePermissions = groupePermissionsRepository.findById(id)
+                .orElseThrow(NotFoundException::new);
+        groupePermissionsRepository.delete(groupePermissions);
+    }
+
+    private GroupePermissionsDTO mapToDTO(final GroupePermissions groupePermissions,
+            final GroupePermissionsDTO groupePermissionsDTO) {
+        groupePermissionsDTO.setId(groupePermissions.getId());
+        groupePermissionsDTO.setGroupe(groupePermissions.getGroupe() == null ? null : groupePermissions.getGroupe().getId());
+        groupePermissionsDTO.setPermission(groupePermissions.getPermission() == null ? null : groupePermissions.getPermission().getId());
+        return groupePermissionsDTO;
+    }
+
+    private GroupePermissions mapToEntity(final GroupePermissionsDTO groupePermissionsDTO,
+            final GroupePermissions groupePermissions) {
+        final Groupe groupe = groupePermissionsDTO.getGroupe() == null ? null : groupeRepository.findById(groupePermissionsDTO.getGroupe())
+                .orElseThrow(() -> new NotFoundException("groupe not found"));
+        groupePermissions.setGroupe(groupe);
+        final Permission permission = groupePermissionsDTO.getPermission() == null ? null : permissionRepository.findById(groupePermissionsDTO.getPermission())
+                .orElseThrow(() -> new NotFoundException("permission not found"));
+        groupePermissions.setPermission(permission);
+        return groupePermissions;
+    }
+
+    @EventListener(BeforeDeleteGroupe.class)
+    public void on(final BeforeDeleteGroupe event) {
+        final ReferencedException referencedException = new ReferencedException();
+        final GroupePermissions groupeGroupePermissions = groupePermissionsRepository.findFirstByGroupeId(event.getId());
+        if (groupeGroupePermissions != null) {
+            referencedException.setKey("groupe.groupePermissions.groupe.referenced");
+            referencedException.addParam(groupeGroupePermissions.getId());
+            throw referencedException;
+        }
+    }
+
+    @EventListener(BeforeDeletePermission.class)
+    public void on(final BeforeDeletePermission event) {
+        final ReferencedException referencedException = new ReferencedException();
+        final GroupePermissions permissionGroupePermissions = groupePermissionsRepository.findFirstByPermissionId(event.getId());
+        if (permissionGroupePermissions != null) {
+            referencedException.setKey("permission.groupePermissions.permission.referenced");
+            referencedException.addParam(permissionGroupePermissions.getId());
+            throw referencedException;
+        }
+    }
+
+}
