@@ -1,17 +1,13 @@
 package bi.pds_gl4_g4.gestion_vente.security;
 
 
-import bi.pds_gl4_g4.gestion_vente.domain.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.repos.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -26,7 +22,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         return org.springframework.security.core.userdetails.User.builder()
                 .username(user.getUsername())
-//                .password(user.getPassword())
+                .password(user.getMotDePasse())
 //                .disabled(!user.isEnabled())
 //                .authorities(user.getRoles().stream()
 //                        .map(role -> new SimpleGrantedAuthority(role.name()))

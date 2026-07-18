@@ -1,5 +1,7 @@
 package bi.pds_gl4_g4.gestion_vente.domain;
 
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

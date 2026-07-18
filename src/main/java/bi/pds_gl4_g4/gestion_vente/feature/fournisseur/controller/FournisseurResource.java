@@ -1,0 +1,57 @@
+package bi.pds_gl4_g4.gestion_vente.feature.fournisseur.controller;
+
+import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.dto.FournisseurDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.service.FournisseurService;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@CrossOrigin("*")
+@RestController
+@RequestMapping(value = "/api/fournisseurs", produces = MediaType.APPLICATION_JSON_VALUE)
+public class FournisseurResource {
+
+    private final FournisseurService fournisseurService;
+
+    public FournisseurResource(final FournisseurService fournisseurService) {
+        this.fournisseurService = fournisseurService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<FournisseurDTO>> getAllFournisseurs() {
+        return ResponseEntity.ok(fournisseurService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<FournisseurDTO> getFournisseur(
+            @PathVariable(name = "id") final Integer id) {
+        return ResponseEntity.ok(fournisseurService.get(id));
+    }
+
+    @PostMapping
+    @ApiResponse(responseCode = "201")
+    public ResponseEntity<Integer> createFournisseur(
+            @RequestBody @Valid final FournisseurDTO fournisseurDTO) {
+        final Integer createdId = fournisseurService.create(fournisseurDTO);
+        return new ResponseEntity<>(createdId, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Integer> updateFournisseur(@PathVariable(name = "id") final Integer id,
+            @RequestBody @Valid final FournisseurDTO fournisseurDTO) {
+        fournisseurService.update(id, fournisseurDTO);
+        return ResponseEntity.ok(id);
+    }
+
+    @DeleteMapping("/{id}")
+    @ApiResponse(responseCode = "204")
+    public ResponseEntity<Void> deleteFournisseur(@PathVariable(name = "id") final Integer id) {
+        fournisseurService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+}

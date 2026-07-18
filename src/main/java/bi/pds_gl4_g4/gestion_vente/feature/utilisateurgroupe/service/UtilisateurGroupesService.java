@@ -1,0 +1,109 @@
+package bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.service;
+
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.entity.Groupe;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.entity.UtilisateurGroupes;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteGroupe;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.dto.UtilisateurGroupesDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.repository.GroupeRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.repository.UtilisateurGroupesRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
+import java.util.List;
+import org.springframework.context.event.EventListener;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
+
+@Service
+public class UtilisateurGroupesService {
+
+    private final UtilisateurGroupesRepository utilisateurGroupesRepository;
+    private final UtilisateurRepository utilisateurRepository;
+    private final GroupeRepository groupeRepository;
+
+    public UtilisateurGroupesService(
+            final UtilisateurGroupesRepository utilisateurGroupesRepository,
+            final UtilisateurRepository utilisateurRepository,
+            final GroupeRepository groupeRepository) {
+        this.utilisateurGroupesRepository = utilisateurGroupesRepository;
+        this.utilisateurRepository = utilisateurRepository;
+        this.groupeRepository = groupeRepository;
+    }
+
+    public List<UtilisateurGroupesDTO> findAll() {
+        final List<UtilisateurGroupes> utilisateurGroupeses = utilisateurGroupesRepository.findAll(Sort.by("id"));
+        return utilisateurGroupeses.stream()
+                .map(utilisateurGroupes -> mapToDTO(utilisateurGroupes, new UtilisateurGroupesDTO()))
+                .toList();
+    }
+
+    public UtilisateurGroupesDTO get(final Integer id) {
+        return utilisateurGroupesRepository.findById(id)
+                .map(utilisateurGroupes -> mapToDTO(utilisateurGroupes, new UtilisateurGroupesDTO()))
+                .orElseThrow(NotFoundException::new);
+    }
+
+    public Integer create(final UtilisateurGroupesDTO utilisateurGroupesDTO) {
+        final UtilisateurGroupes utilisateurGroupes = new UtilisateurGroupes();
+        mapToEntity(utilisateurGroupesDTO, utilisateurGroupes);
+        return utilisateurGroupesRepository.save(utilisateurGroupes).getId();
+    }
+
+    public void update(final Integer id, final UtilisateurGroupesDTO utilisateurGroupesDTO) {
+        final UtilisateurGroupes utilisateurGroupes = utilisateurGroupesRepository.findById(id)
+                .orElseThrow(NotFoundException::new);
+        mapToEntity(utilisateurGroupesDTO, utilisateurGroupes);
+        utilisateurGroupesRepository.save(utilisateurGroupes);
+    }
+
+    public void delete(final Integer id) {
+        final UtilisateurGroupes utilisateurGroupes = utilisateurGroupesRepository.findById(id)
+                .orElseThrow(NotFoundException::new);
+        utilisateurGroupesRepository.delete(utilisateurGroupes);
+    }
+
+    private UtilisateurGroupesDTO mapToDTO(final UtilisateurGroupes utilisateurGroupes,
+            final UtilisateurGroupesDTO utilisateurGroupesDTO) {
+        utilisateurGroupesDTO.setId(utilisateurGroupes.getId());
+        utilisateurGroupesDTO.setUtilisateur(utilisateurGroupes.getUtilisateur() == null ? null : utilisateurGroupes.getUtilisateur().getId());
+        utilisateurGroupesDTO.setGroupe(utilisateurGroupes.getGroupe() == null ? null : utilisateurGroupes.getGroupe().getId());
+        return utilisateurGroupesDTO;
+    }
+
+    private UtilisateurGroupes mapToEntity(final UtilisateurGroupesDTO utilisateurGroupesDTO,
+            final UtilisateurGroupes utilisateurGroupes) {
+        final Utilisateur utilisateur = utilisateurGroupesDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(utilisateurGroupesDTO.getUtilisateur())
+                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
+        utilisateurGroupes.setUtilisateur(utilisateur);
+        final Groupe groupe = utilisateurGroupesDTO.getGroupe() == null ? null : groupeRepository.findById(utilisateurGroupesDTO.getGroupe())
+                .orElseThrow(() -> new NotFoundException("groupe not found"));
+        utilisateurGroupes.setGroupe(groupe);
+        return utilisateurGroupes;
+    }
+
+    @EventListener(BeforeDeleteUtilisateur.class)
+    public void on(final BeforeDeleteUtilisateur event) {
+        final ReferencedException referencedException = new ReferencedException();
+        final UtilisateurGroupes utilisateurUtilisateurGroupes = utilisateurGroupesRepository.findFirstByUtilisateurId(event.getId());
+        if (utilisateurUtilisateurGroupes != null) {
+            referencedException.setKey("utilisateur.utilisateurGroupes.utilisateur.referenced");
+            referencedException.addParam(utilisateurUtilisateurGroupes.getId());
+            throw referencedException;
+        }
+    }
+
+    @EventListener(BeforeDeleteGroupe.class)
+    public void on(final BeforeDeleteGroupe event) {
+        final ReferencedException referencedException = new ReferencedException();
+        final UtilisateurGroupes groupeUtilisateurGroupes = utilisateurGroupesRepository.findFirstByGroupeId(event.getId());
+        if (groupeUtilisateurGroupes != null) {
+            referencedException.setKey("groupe.utilisateurGroupes.groupe.referenced");
+            referencedException.addParam(groupeUtilisateurGroupes.getId());
+            throw referencedException;
+        }
+    }
+
+}

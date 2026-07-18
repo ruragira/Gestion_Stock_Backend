@@ -1,0 +1,57 @@
+package bi.pds_gl4_g4.gestion_vente.feature.permission.controller;
+
+import bi.pds_gl4_g4.gestion_vente.feature.permission.dto.PermissionDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.service.PermissionService;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@CrossOrigin("*")
+@RestController
+@RequestMapping(value = "/api/permissions", produces = MediaType.APPLICATION_JSON_VALUE)
+public class PermissionResource {
+
+    private final PermissionService permissionService;
+
+    public PermissionResource(final PermissionService permissionService) {
+        this.permissionService = permissionService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<PermissionDTO>> getAllPermissions() {
+        return ResponseEntity.ok(permissionService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PermissionDTO> getPermission(
+            @PathVariable(name = "id") final Integer id) {
+        return ResponseEntity.ok(permissionService.get(id));
+    }
+
+    @PostMapping
+    @ApiResponse(responseCode = "201")
+    public ResponseEntity<Integer> createPermission(
+            @RequestBody @Valid final PermissionDTO permissionDTO) {
+        final Integer createdId = permissionService.create(permissionDTO);
+        return new ResponseEntity<>(createdId, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Integer> updatePermission(@PathVariable(name = "id") final Integer id,
+            @RequestBody @Valid final PermissionDTO permissionDTO) {
+        permissionService.update(id, permissionDTO);
+        return ResponseEntity.ok(id);
+    }
+
+    @DeleteMapping("/{id}")
+    @ApiResponse(responseCode = "204")
+    public ResponseEntity<Void> deletePermission(@PathVariable(name = "id") final Integer id) {
+        permissionService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+}

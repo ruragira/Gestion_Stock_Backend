@@ -1,14 +1,14 @@
 package bi.pds_gl4_g4.gestion_vente.service;
 
 import bi.pds_gl4_g4.gestion_vente.domain.Requisition;
-import bi.pds_gl4_g4.gestion_vente.domain.Stock;
-import bi.pds_gl4_g4.gestion_vente.domain.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
 import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteStock;
 import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
 import bi.pds_gl4_g4.gestion_vente.model.RequisitionDTO;
 import bi.pds_gl4_g4.gestion_vente.repos.RequisitionRepository;
-import bi.pds_gl4_g4.gestion_vente.repos.StockRepository;
-import bi.pds_gl4_g4.gestion_vente.repos.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.repository.StockRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
 import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 import java.util.List;

@@ -1,17 +1,18 @@
 package bi.pds_gl4_g4.gestion_vente.service;
 
 import bi.pds_gl4_g4.gestion_vente.domain.Role;
-import bi.pds_gl4_g4.gestion_vente.domain.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
 import bi.pds_gl4_g4.gestion_vente.exception.BadRequestException;
 import bi.pds_gl4_g4.gestion_vente.model.AuthResponse;
 import bi.pds_gl4_g4.gestion_vente.model.LoginRequest;
 import bi.pds_gl4_g4.gestion_vente.model.RegisterRequest;
-import bi.pds_gl4_g4.gestion_vente.repos.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
 import bi.pds_gl4_g4.gestion_vente.security.CustomUserDetailsService;
 import bi.pds_gl4_g4.gestion_vente.security.JwtUtil;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 //@RequiredArgsConstructor
@@ -68,10 +68,11 @@ public class AuthService {
     public AuthResponse login(LoginRequest request) {
         // Throws BadCredentialsException (handled globally -> 401) on bad creds,
         // and DisabledException if the account has been deactivated.
-        authenticationManager.authenticate(
+
+    Authentication auth=    authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
         );
-
+        System.out.println("Authentification réussie pour l'utilisateur : {}"+auth.getName());
         Utilisateur user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new BadRequestException("Invalid username or password"));
 
@@ -81,13 +82,23 @@ public class AuthService {
     private AuthResponse buildAuthResponse(Utilisateur user) {
         UserDetails userDetails = userDetailsService.loadUserByUsername(user.getUsername());
         String token = jwtUtil.generateToken(userDetails);
+        Set<String> roles = new HashSet<>();
 
+        // Rôles issus des groupes
+        user.getUtilisateurUtilisateurGroupeses().stream()
+                .map(ug -> ug.getGroupe().getNom()) // adapte selon le nom réel du getter
+                .forEach(roles::add);
+
+        // Rôles issus des permissions directes
+        user.getUtilisateurUtilisateurPermissionses().stream()
+                .map(up -> up.getPermission().getNom()) // adapte selon le nom réel du getter
+                .forEach(roles::add);
         return AuthResponse.builder()
                 .token(token)
                 .tokenType("Bearer")
                 .userId(Long.valueOf(user.getId()))
                 .username(user.getUsername())
-                //.roles(user.getRoles().stream().map(Enum::name).collect(Collectors.toSet()))
+                .roles(roles)
                 .build();
     }
 }

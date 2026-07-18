@@ -1,0 +1,55 @@
+package bi.pds_gl4_g4.gestion_vente.feature.achat.controller;
+
+import bi.pds_gl4_g4.gestion_vente.feature.achat.dto.AchatDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.achat.service.AchatService;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@CrossOrigin("*")
+@RestController
+@RequestMapping(value = "/api/achats", produces = MediaType.APPLICATION_JSON_VALUE)
+public class AchatResource {
+
+    private final AchatService achatService;
+
+    public AchatResource(final AchatService achatService) {
+        this.achatService = achatService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<AchatDTO>> getAllAchats() {
+        return ResponseEntity.ok(achatService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<AchatDTO> getAchat(@PathVariable(name = "id") final Integer id) {
+        return ResponseEntity.ok(achatService.get(id));
+    }
+
+    @PostMapping
+    @ApiResponse(responseCode = "201")
+    public ResponseEntity<Integer> createAchat(@RequestBody @Valid final AchatDTO achatDTO) {
+        final Integer createdId = achatService.create(achatDTO);
+        return new ResponseEntity<>(createdId, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Integer> updateAchat(@PathVariable(name = "id") final Integer id,
+            @RequestBody @Valid final AchatDTO achatDTO) {
+        achatService.update(id, achatDTO);
+        return ResponseEntity.ok(id);
+    }
+
+    @DeleteMapping("/{id}")
+    @ApiResponse(responseCode = "204")
+    public ResponseEntity<Void> deleteAchat(@PathVariable(name = "id") final Integer id) {
+        achatService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+}

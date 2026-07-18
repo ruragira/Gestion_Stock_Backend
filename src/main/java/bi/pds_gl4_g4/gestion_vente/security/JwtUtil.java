@@ -1,10 +1,12 @@
 package bi.pds_gl4_g4.gestion_vente.security;
 
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import lombok.Builder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
@@ -81,4 +83,35 @@ public class JwtUtil {
         String username = extractUsername(token);
         return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
     }
+
+//    public TokenRefreshResponse refreshToken(RefreshTokenRequest request) {
+//        String requestRefreshToken = request.refreshToken();
+//
+////        RefreshToken refreshToken = refreshTokenService.findByToken(requestRefreshToken);
+////        refreshTokenService.verifyExpiration(refreshToken);
+//
+//        Utilisateur user = refreshToken.getUtilisateur();
+//
+//        UserDetails userDetails = userDetailsService.loadUserByUsername(user.getUsername());
+//        String newAccessToken =generateToken(userDetails);
+//
+//        // Rotation : on invalide l'ancien refresh token et on en génère un nouveau
+//        RefreshToken newRefreshToken = refreshTokenService.createRefreshToken(user);
+//
+//        return TokenRefreshResponse.builder()
+//                .token(newAccessToken)
+//                .refreshToken(newRefreshToken.getToken())
+//                .tokenType("Bearer")
+//                .build();
+//    }
+//
+//    @Builder
+//    public record TokenRefreshResponse(
+//            String token,
+//            String refreshToken,
+//            String tokenType
+//    ) {}
+//
+//    public record RefreshTokenRequest(String refreshToken) {}
+
 }

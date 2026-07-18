@@ -1,0 +1,56 @@
+package bi.pds_gl4_g4.gestion_vente.feature.commande.controller;
+
+import bi.pds_gl4_g4.gestion_vente.feature.commande.dto.CommandeDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.service.CommandeService;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@CrossOrigin("*")
+@RestController
+@RequestMapping(value = "/api/commandes", produces = MediaType.APPLICATION_JSON_VALUE)
+public class CommandeResource {
+
+    private final CommandeService commandeService;
+
+    public CommandeResource(final CommandeService commandeService) {
+        this.commandeService = commandeService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<CommandeDTO>> getAllCommandes() {
+        return ResponseEntity.ok(commandeService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<CommandeDTO> getCommande(@PathVariable(name = "id") final Integer id) {
+        return ResponseEntity.ok(commandeService.get(id));
+    }
+
+    @PostMapping
+    @ApiResponse(responseCode = "201")
+    public ResponseEntity<Integer> createCommande(
+            @RequestBody @Valid final CommandeDTO commandeDTO) {
+        final Integer createdId = commandeService.create(commandeDTO);
+        return new ResponseEntity<>(createdId, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Integer> updateCommande(@PathVariable(name = "id") final Integer id,
+            @RequestBody @Valid final CommandeDTO commandeDTO) {
+        commandeService.update(id, commandeDTO);
+        return ResponseEntity.ok(id);
+    }
+
+    @DeleteMapping("/{id}")
+    @ApiResponse(responseCode = "204")
+    public ResponseEntity<Void> deleteCommande(@PathVariable(name = "id") final Integer id) {
+        commandeService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+}
