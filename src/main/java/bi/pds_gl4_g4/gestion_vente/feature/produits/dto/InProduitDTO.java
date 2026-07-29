@@ -14,7 +14,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data
-public class OutProduitDTO {
+public class InProduitDTO {
 
     private Integer id;
 
@@ -32,13 +32,7 @@ public class OutProduitDTO {
     private BigDecimal prixUnitaire;
 
     @NotNull
-    private Integer quantite;
-
-    @NotNull
     private Integer delais;
 
-    @NotNull
-    private UtilisateurDTO utilisateur;
-
-    private CategorieDTO categorie;
+    private Integer categorie;
 }

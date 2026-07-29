@@ -18,7 +18,7 @@ import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRep
 import bi.pds_gl4_g4.gestion_vente.feature.categorie.dto.CategorieDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.categorie.entity.Categorie;
 import bi.pds_gl4_g4.gestion_vente.feature.categorie.repository.CategorieRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.OutProduitDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.InProduitDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
 import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
@@ -55,7 +55,7 @@ public class ProduitService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public ProduitDTO create(final ProduitDTO produitDTO) {
+    public ProduitDTO create(final InProduitDTO produitDTO) {
         final Produit produit = new Produit();
         mapToEntity(produitDTO, produit);
         String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
@@ -91,6 +91,8 @@ public class ProduitService {
         if (produit.getCategorie() != null) {
             CategorieDTO nestedDTO = new CategorieDTO();
             nestedDTO.setId(produit.getCategorie().getId());
+            nestedDTO.setNom(produit.getCategorie().getNom());
+            nestedDTO.setDescription(produit.getCategorie().getDescription());
             produitDTO.setCategorie(nestedDTO);
         } else {
             produitDTO.setCategorie(null);
@@ -98,6 +100,9 @@ public class ProduitService {
         if (produit.getUtilisateur() != null) {
             UtilisateurDTO nestedDTO = new UtilisateurDTO();
             nestedDTO.setId(produit.getUtilisateur().getId());
+            nestedDTO.setNom(produit.getUtilisateur().getNom());
+            nestedDTO.setPrenom(produit.getUtilisateur().getPrenom());
+            nestedDTO.setUsername(produit.getUtilisateur().getUsername());
             produitDTO.setUtilisateur(nestedDTO);
         } else {
             produitDTO.setUtilisateur(null);
@@ -109,9 +114,19 @@ public class ProduitService {
         produit.setNom(produitDTO.getNom());
         produit.setDescription(produitDTO.getDescription());
         produit.setPrixUnitaire(produitDTO.getPrixUnitaire());
-        produit.setQuantite(produitDTO.getQuantite());
         produit.setDelais(produitDTO.getDelais());
         final Categorie categorie = (produitDTO.getCategorie() == null || produitDTO.getCategorie().getId() == null) ? null : categorieRepository.findById(produitDTO.getCategorie().getId())
+                .orElseThrow(() -> new NotFoundException("categorie not found"));
+        produit.setCategorie(categorie);
+        return produit;
+    }
+
+    private Produit mapToEntity(final InProduitDTO produitDTO, final Produit produit) {
+        produit.setNom(produitDTO.getNom());
+        produit.setDescription(produitDTO.getDescription());
+        produit.setPrixUnitaire(produitDTO.getPrixUnitaire());
+        produit.setDelais(produitDTO.getDelais());
+        final Categorie categorie = produitDTO.getCategorie() == null ? null : categorieRepository.findById(produitDTO.getCategorie())
                 .orElseThrow(() -> new NotFoundException("categorie not found"));
         produit.setCategorie(categorie);
         return produit;

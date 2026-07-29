@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.OutProduitDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.InProduitDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.produits.service.ProduitService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
@@ -42,7 +42,7 @@ public class ProduitResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<ProduitDTO> createProduit(@RequestBody @Valid final ProduitDTO produitDTO) {
+    public ResponseEntity<ProduitDTO> createProduit(@RequestBody @Valid final InProduitDTO produitDTO) {
         final ProduitDTO createdId = produitService.create(produitDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }

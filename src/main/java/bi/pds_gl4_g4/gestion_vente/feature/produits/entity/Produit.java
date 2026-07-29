@@ -43,16 +43,16 @@ public class Produit {
     private BigDecimal prixUnitaire;
 
     @Column(nullable = false)
-    private Integer quantite;
+    private Integer quantite = 0;
 
     @Column(nullable = false)
     private Integer delais;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "categorie_id", nullable = false)
     private Categorie categorie;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "utilisateur_id", nullable = false)
     private Utilisateur utilisateur;
 
