@@ -51,6 +51,9 @@ public class UtilisateurGroupesService {
     public Integer create(final UtilisateurGroupesDTO utilisateurGroupesDTO) {
         final UtilisateurGroupes utilisateurGroupes = new UtilisateurGroupes();
         mapToEntity(utilisateurGroupesDTO, utilisateurGroupes);
+        String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
+        Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
+        utilisateurGroupes.setUtilisateur(currentUtilisateur);
         return utilisateurGroupesRepository.save(utilisateurGroupes).getId();
     }
 
@@ -77,9 +80,7 @@ public class UtilisateurGroupesService {
 
     private UtilisateurGroupes mapToEntity(final UtilisateurGroupesDTO utilisateurGroupesDTO,
             final UtilisateurGroupes utilisateurGroupes) {
-        final Utilisateur utilisateur = utilisateurGroupesDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(utilisateurGroupesDTO.getUtilisateur())
-                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
-        utilisateurGroupes.setUtilisateur(utilisateur);
+
         final Groupe groupe = utilisateurGroupesDTO.getGroupe() == null ? null : groupeRepository.findById(utilisateurGroupesDTO.getGroupe())
                 .orElseThrow(() -> new NotFoundException("groupe not found"));
         utilisateurGroupes.setGroupe(groupe);

@@ -3,7 +3,7 @@ package bi.pds_gl4_g4.gestion_vente.model;
 import java.time.OffsetDateTime;
 
 import jakarta.validation.constraints.NotNull;
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class RequisitionDTO {
 
@@ -18,7 +18,7 @@ public class RequisitionDTO {
     @NotNull
     private Integer stock;
 
-    @NotNull
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer utilisateur;
 
     public Integer getId() {

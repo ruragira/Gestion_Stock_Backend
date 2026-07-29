@@ -1,13 +1,13 @@
 package bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.dto;
 
 import jakarta.validation.constraints.NotNull;
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class UtilisateurPermissionsDTO {
 
     private Integer id;
 
-    @NotNull
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer utilisateur;
 
     @NotNull

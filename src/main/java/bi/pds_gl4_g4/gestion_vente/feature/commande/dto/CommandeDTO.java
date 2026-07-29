@@ -8,7 +8,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class CommandeDTO {
 
@@ -32,7 +32,7 @@ public class CommandeDTO {
     @NotNull
     private Integer client;
 
-    @NotNull
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer utilisateur;
 
     public Integer getId() {

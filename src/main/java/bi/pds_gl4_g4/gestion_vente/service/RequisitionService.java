@@ -50,6 +50,9 @@ public class RequisitionService {
     public Integer create(final RequisitionDTO requisitionDTO) {
         final Requisition requisition = new Requisition();
         mapToEntity(requisitionDTO, requisition);
+        String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
+        Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
+        requisition.setUtilisateur(currentUtilisateur);
         return requisitionRepository.save(requisition).getId();
     }
 
@@ -83,9 +86,6 @@ public class RequisitionService {
         final Stock stock = requisitionDTO.getStock() == null ? null : stockRepository.findById(requisitionDTO.getStock())
                 .orElseThrow(() -> new NotFoundException("stock not found"));
         requisition.setStock(stock);
-        final Utilisateur utilisateur = requisitionDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(requisitionDTO.getUtilisateur())
-                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
-        requisition.setUtilisateur(utilisateur);
         return requisition;
     }
 

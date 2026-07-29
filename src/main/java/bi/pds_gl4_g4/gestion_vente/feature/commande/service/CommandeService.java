@@ -55,6 +55,9 @@ public class CommandeService {
     public Integer create(final CommandeDTO commandeDTO) {
         final Commande commande = new Commande();
         mapToEntity(commandeDTO, commande);
+        String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
+        Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
+        commande.setUtilisateur(currentUtilisateur);
         return commandeRepository.save(commande).getId();
     }
 
@@ -89,9 +92,6 @@ public class CommandeService {
         final Client client = commandeDTO.getClient() == null ? null : clientRepository.findById(commandeDTO.getClient())
                 .orElseThrow(() -> new NotFoundException("client not found"));
         commande.setClient(client);
-        final Utilisateur utilisateur = commandeDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(commandeDTO.getUtilisateur())
-                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
-        commande.setUtilisateur(utilisateur);
         return commande;
     }
 

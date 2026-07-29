@@ -51,6 +51,9 @@ public class UtilisateurPermissionsService {
     public Integer create(final UtilisateurPermissionsDTO utilisateurPermissionsDTO) {
         final UtilisateurPermissions utilisateurPermissions = new UtilisateurPermissions();
         mapToEntity(utilisateurPermissionsDTO, utilisateurPermissions);
+        String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
+        Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
+        utilisateurPermissions.setUtilisateur(currentUtilisateur);
         return utilisateurPermissionsRepository.save(utilisateurPermissions).getId();
     }
 
@@ -79,9 +82,7 @@ public class UtilisateurPermissionsService {
     private UtilisateurPermissions mapToEntity(
             final UtilisateurPermissionsDTO utilisateurPermissionsDTO,
             final UtilisateurPermissions utilisateurPermissions) {
-        final Utilisateur utilisateur = utilisateurPermissionsDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(utilisateurPermissionsDTO.getUtilisateur())
-                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
-        utilisateurPermissions.setUtilisateur(utilisateur);
+
         final Permission permission = utilisateurPermissionsDTO.getPermission() == null ? null : permissionRepository.findById(utilisateurPermissionsDTO.getPermission())
                 .orElseThrow(() -> new NotFoundException("permission not found"));
         utilisateurPermissions.setPermission(permission);

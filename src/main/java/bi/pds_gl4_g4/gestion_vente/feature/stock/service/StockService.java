@@ -55,6 +55,9 @@ public class StockService {
     public Integer create(final StockDTO stockDTO) {
         final Stock stock = new Stock();
         mapToEntity(stockDTO, stock);
+        String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
+        Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
+        stock.setUtilisateur(currentUtilisateur);
         return stockRepository.save(stock).getId();
     }
 
@@ -91,9 +94,6 @@ public class StockService {
         final Produit produit = stockDTO.getProduit() == null ? null : produitRepository.findById(stockDTO.getProduit())
                 .orElseThrow(() -> new NotFoundException("produit not found"));
         stock.setProduit(produit);
-        final Utilisateur utilisateur = stockDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(stockDTO.getUtilisateur())
-                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
-        stock.setUtilisateur(utilisateur);
         return stock;
     }
 

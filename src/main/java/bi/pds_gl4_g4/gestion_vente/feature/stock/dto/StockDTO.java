@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
 import jakarta.validation.constraints.NotNull;
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class StockDTO {
 
@@ -24,7 +24,7 @@ public class StockDTO {
     @NotNull
     private Integer produit;
 
-    @NotNull
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer utilisateur;
 
     public Integer getId() {

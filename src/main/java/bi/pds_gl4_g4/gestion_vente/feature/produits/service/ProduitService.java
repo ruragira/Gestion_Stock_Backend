@@ -55,6 +55,9 @@ public class ProduitService {
     public Integer create(final ProduitDTO produitDTO) {
         final Produit produit = new Produit();
         mapToEntity(produitDTO, produit);
+        String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
+        Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
+        produit.setUtilisateur(currentUtilisateur);
         return produitRepository.save(produit).getId();
     }
 
@@ -94,9 +97,6 @@ public class ProduitService {
         final Categorie categorie = produitDTO.getCategorie() == null ? null : categorieRepository.findById(produitDTO.getCategorie())
                 .orElseThrow(() -> new NotFoundException("categorie not found"));
         produit.setCategorie(categorie);
-        final Utilisateur utilisateur = produitDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(produitDTO.getUtilisateur())
-                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
-        produit.setUtilisateur(utilisateur);
         return produit;
     }
 

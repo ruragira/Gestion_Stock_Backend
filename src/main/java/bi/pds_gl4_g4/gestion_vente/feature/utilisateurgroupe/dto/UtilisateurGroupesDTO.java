@@ -1,13 +1,13 @@
 package bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.dto;
 
 import jakarta.validation.constraints.NotNull;
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class UtilisateurGroupesDTO {
 
     private Integer id;
 
-    @NotNull
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer utilisateur;
 
     @NotNull
