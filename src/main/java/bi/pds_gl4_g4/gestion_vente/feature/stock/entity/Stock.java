@@ -27,9 +27,9 @@ public class Stock {
     private Integer id;
 
     @Column(nullable = false)
-    private OffsetDateTime dateEntree;
+    private OffsetDateTime dateEntree=OffsetDateTime.now();
 
-    @Column(nullable = false)
+    @Column
     private Integer quantiteInitiale;
 
     @Column(nullable = false)

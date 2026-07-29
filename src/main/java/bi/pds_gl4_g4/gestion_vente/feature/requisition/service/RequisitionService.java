@@ -1,16 +1,22 @@
-package bi.pds_gl4_g4.gestion_vente.service;
+package bi.pds_gl4_g4.gestion_vente.feature.requisition.service;
 
-import bi.pds_gl4_g4.gestion_vente.domain.Requisition;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.dto.StockDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
 import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteStock;
 import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
-import bi.pds_gl4_g4.gestion_vente.model.RequisitionDTO;
-import bi.pds_gl4_g4.gestion_vente.repos.RequisitionRepository;
 import bi.pds_gl4_g4.gestion_vente.feature.stock.repository.StockRepository;
 import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.service.UtilisateurService;
+import bi.pds_gl4_g4.gestion_vente.feature.requisition.dto.RequisitionDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.requisition.dto.ResponseRequisition;
+import bi.pds_gl4_g4.gestion_vente.feature.requisition.entity.domain.Requisition;
+import bi.pds_gl4_g4.gestion_vente.feature.requisition.repository.RequisitionRepository;
 import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
+
+import java.net.ResponseCache;
 import java.util.List;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
@@ -23,13 +29,15 @@ public class RequisitionService {
     private final RequisitionRepository requisitionRepository;
     private final StockRepository stockRepository;
     private final UtilisateurRepository utilisateurRepository;
+    private final UtilisateurService utilisateurService;
 
     public RequisitionService(final RequisitionRepository requisitionRepository,
             final StockRepository stockRepository,
-            final UtilisateurRepository utilisateurRepository) {
+            final UtilisateurRepository utilisateurRepository,final UtilisateurService utilisateurService) {
         this.requisitionRepository = requisitionRepository;
         this.stockRepository = stockRepository;
         this.utilisateurRepository = utilisateurRepository;
+        this.utilisateurService=utilisateurService;
     }
 
     public List<RequisitionDTO> findAll() {
@@ -45,7 +53,7 @@ public class RequisitionService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final RequisitionDTO requisitionDTO) {
+    public ResponseRequisition create(final RequisitionDTO requisitionDTO) {
         final Requisition requisition = new Requisition();
         mapToEntity(requisitionDTO, requisition);
         return requisitionRepository.save(requisition).getId();
@@ -71,6 +79,16 @@ public class RequisitionService {
         requisitionDTO.setDate(requisition.getDate());
         requisitionDTO.setStock(requisition.getStock() == null ? null : requisition.getStock().getId());
         requisitionDTO.setUtilisateur(requisition.getUtilisateur() == null ? null : requisition.getUtilisateur().getId());
+        return requisitionDTO;
+    }
+
+    private RequisitionDTO mapToDTOResponse(final Requisition requisition) {
+        ResponseRequisition requisitionDTO=new ResponseRequisition();
+        requisitionDTO.setId(requisition.getId());
+        requisitionDTO.setQuantite(requisition.getQuantite());
+        requisitionDTO.setDate(requisition.getDate());
+        requisitionDTO.setStock(requisition.getStock() == null ? null :new StockDTO(requisition.getStock().getQuantiteInitiale(),requisition.getStock().getQuantite(),requisition.getStock().getDateExpiration()));
+        requisitionDTO.setUtilisateur(requisition.getUtilisateur() == null ? null :new UtilisateurDTO(utilisateurService.recupererutilisateur().getNom()));
         return requisitionDTO;
     }
 

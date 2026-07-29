@@ -72,26 +72,26 @@ public class StockService {
 
     private StockDTO mapToDTO(final Stock stock, final StockDTO stockDTO) {
         stockDTO.setId(stock.getId());
-        stockDTO.setDateEntree(stock.getDateEntree());
+       /// stockDTO.setDateEntree(stock.getDateEntree());
         stockDTO.setQuantiteInitiale(stock.getQuantiteInitiale());
         stockDTO.setQuantite(stock.getQuantite());
         stockDTO.setDateExpiration(stock.getDateExpiration());
         stockDTO.setProduit(stock.getProduit() == null ? null : stock.getProduit().getId());
-        stockDTO.setUtilisateur(stock.getUtilisateur() == null ? null : stock.getUtilisateur().getId());
+        ///stockDTO.setUtilisateur(stock.getUtilisateur() == null ? null : stock.getUtilisateur().getId());
         return stockDTO;
     }
 
     private Stock mapToEntity(final StockDTO stockDTO, final Stock stock) {
-        stock.setDateEntree(stockDTO.getDateEntree());
+       // stock.setDateEntree(stockDTO.getDateEntree());
         stock.setQuantiteInitiale(stockDTO.getQuantiteInitiale());
         stock.setQuantite(stockDTO.getQuantite());
         stock.setDateExpiration(stockDTO.getDateExpiration());
         final Produit produit = stockDTO.getProduit() == null ? null : produitRepository.findById(stockDTO.getProduit())
                 .orElseThrow(() -> new NotFoundException("produit not found"));
         stock.setProduit(produit);
-        final Utilisateur utilisateur = stockDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(stockDTO.getUtilisateur())
-                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
-        stock.setUtilisateur(utilisateur);
+        // final Utilisateur utilisateur = stockDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(stockDTO.getUtilisateur())
+        //         .orElseThrow(() -> new NotFoundException("utilisateur not found"));
+       // stock.setUtilisateur(utilisateur);
         return stock;
     }
 

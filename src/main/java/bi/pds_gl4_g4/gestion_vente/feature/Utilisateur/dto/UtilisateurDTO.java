@@ -1,9 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonIgnoreType;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonIncludeProperties;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 
+@JsonInclude(content = Include.NON_NULL)
 public class UtilisateurDTO {
 
     private Integer id;
@@ -75,5 +82,6 @@ public class UtilisateurDTO {
     public void setMotDePasse(final String motDePasse) {
         this.motDePasse = motDePasse;
     }
-
+public UtilisateurDTO (String nom){this.nom=nom;}
+public UtilisateurDTO (){}
 }

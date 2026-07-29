@@ -42,17 +42,17 @@ public class Produit {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal prixUnitaire;
 
-    @Column(nullable = false)
+    @Column
     private Integer quantite;
 
     @Column(nullable = false)
     private Integer delais;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "categorie_id", nullable = false)
     private Categorie categorie;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "utilisateur_id", nullable = false)
     private Utilisateur utilisateur;
 

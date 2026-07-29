@@ -8,6 +8,8 @@ import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 
@@ -76,5 +78,15 @@ public class UtilisateurService {
         utilisateur.setMotDePasse(utilisateurDTO.getMotDePasse());
         return utilisateur;
     }
+
+
+    public Utilisateur recupererutilisateur(){
+     Authentication authentication =SecurityContextHolder.getContext().getAuthentication();
+     String username = authentication.getName();
+        Utilisateur utilisateur =utilisateurRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
+                 return utilisateur;
+    }
+   
 
 }

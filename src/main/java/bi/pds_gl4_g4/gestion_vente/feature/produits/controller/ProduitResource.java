@@ -1,6 +1,7 @@
 package bi.pds_gl4_g4.gestion_vente.feature.produits.controller;
 
 import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitResponse;
 import bi.pds_gl4_g4.gestion_vente.feature.produits.service.ProduitService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
@@ -10,7 +11,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@CrossOrigin("*")
 @RestController
 @RequestMapping(value = "/api/produits", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ProduitResource {
@@ -22,7 +22,7 @@ public class ProduitResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<ProduitDTO>> getAllProduits() {
+    public ResponseEntity<List<ProduitResponse>> getAllProduits() {
         return ResponseEntity.ok(produitService.findAll());
     }
 
@@ -33,8 +33,8 @@ public class ProduitResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createProduit(@RequestBody @Valid final ProduitDTO produitDTO) {
-        final Integer createdId = produitService.create(produitDTO);
+    public ResponseEntity<?> createProduit(@RequestBody @Valid final ProduitDTO produitDTO) {
+        ProduitResponse createdId = produitService.create(produitDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 

@@ -1,5 +1,6 @@
 package bi.pds_gl4_g4.gestion_vente.feature.produits.dto;
 
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.categorie.dto.CategorieDTO;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -28,7 +29,6 @@ public class ProduitDTO {
     @Schema(type = "string", example = "96.08")
     private BigDecimal prixUnitaire;
 
-    @NotNull
     private Integer quantite;
 
     @NotNull
@@ -37,8 +37,9 @@ public class ProduitDTO {
     @NotNull
     private Integer categorie;
 
-    @NotNull
-    private Integer utilisateur;
+    // @NotNull
+    // private Integer utilisateur;
 
     private CategorieDTO categorieDTO;
+    private UtilisateurDTO utilisateur;
 }

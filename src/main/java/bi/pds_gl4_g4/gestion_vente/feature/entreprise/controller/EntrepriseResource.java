@@ -10,7 +10,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@CrossOrigin("*")
 @RestController
 @RequestMapping(value = "/api/entreprises", produces = MediaType.APPLICATION_JSON_VALUE)
 public class EntrepriseResource {
