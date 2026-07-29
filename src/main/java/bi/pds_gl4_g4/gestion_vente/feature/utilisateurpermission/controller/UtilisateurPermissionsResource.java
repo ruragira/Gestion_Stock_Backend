@@ -43,18 +43,18 @@ public class UtilisateurPermissionsResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createUtilisateurPermissions(
+    public ResponseEntity<UtilisateurPermissionsDTO> createUtilisateurPermissions(
             @RequestBody @Valid final UtilisateurPermissionsDTO utilisateurPermissionsDTO) {
-        final Integer createdId = utilisateurPermissionsService.create(utilisateurPermissionsDTO);
+        final UtilisateurPermissionsDTO createdId = utilisateurPermissionsService.create(utilisateurPermissionsDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateUtilisateurPermissions(
+    public ResponseEntity<UtilisateurPermissionsDTO> updateUtilisateurPermissions(
             @PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final UtilisateurPermissionsDTO utilisateurPermissionsDTO) {
-        utilisateurPermissionsService.update(id, utilisateurPermissionsDTO);
-        return ResponseEntity.ok(id);
+        final UtilisateurPermissionsDTO updatedDto = utilisateurPermissionsService.update(id, utilisateurPermissionsDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

@@ -42,17 +42,17 @@ public class RequisitionResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createRequisition(
+    public ResponseEntity<RequisitionDTO> createRequisition(
             @RequestBody @Valid final RequisitionDTO requisitionDTO) {
-        final Integer createdId = requisitionService.create(requisitionDTO);
+        final RequisitionDTO createdId = requisitionService.create(requisitionDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateRequisition(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<RequisitionDTO> updateRequisition(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final RequisitionDTO requisitionDTO) {
-        requisitionService.update(id, requisitionDTO);
-        return ResponseEntity.ok(id);
+        final RequisitionDTO updatedDto = requisitionService.update(id, requisitionDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

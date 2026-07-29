@@ -38,17 +38,19 @@ public class UtilisateurService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final UtilisateurDTO utilisateurDTO) {
+    public UtilisateurDTO create(final UtilisateurDTO utilisateurDTO) {
         final Utilisateur utilisateur = new Utilisateur();
         mapToEntity(utilisateurDTO, utilisateur);
-        return utilisateurRepository.save(utilisateur).getId();
+        final Utilisateur saved = utilisateurRepository.save(utilisateur);
+        return mapToDTO(saved, new UtilisateurDTO());
     }
 
-    public void update(final Integer id, final UtilisateurDTO utilisateurDTO) {
+    public UtilisateurDTO update(final Integer id, final UtilisateurDTO utilisateurDTO) {
         final Utilisateur utilisateur = utilisateurRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(utilisateurDTO, utilisateur);
-        utilisateurRepository.save(utilisateur);
+        final Utilisateur saved = utilisateurRepository.save(utilisateur);
+        return mapToDTO(saved, new UtilisateurDTO());
     }
 
     public void delete(final Integer id) {

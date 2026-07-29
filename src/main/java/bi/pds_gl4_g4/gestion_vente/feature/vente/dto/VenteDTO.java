@@ -1,5 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.feature.vente.dto;
 
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.dto.CommandeDTO;
+
 import java.math.BigDecimal;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -23,10 +26,10 @@ public class VenteDTO {
     private BigDecimal total;
 
     @NotNull
-    private Integer produit;
+    private ProduitDTO produit;
 
     @NotNull
-    private Integer commande;
+    private CommandeDTO commande;
 
     public Integer getId() {
         return id;
@@ -52,19 +55,19 @@ public class VenteDTO {
         this.total = total;
     }
 
-    public Integer getProduit() {
+    public ProduitDTO getProduit() {
         return produit;
     }
 
-    public void setProduit(final Integer produit) {
+    public void setProduit(final ProduitDTO produit) {
         this.produit = produit;
     }
 
-    public Integer getCommande() {
+    public CommandeDTO getCommande() {
         return commande;
     }
 
-    public void setCommande(final Integer commande) {
+    public void setCommande(final CommandeDTO commande) {
         this.commande = commande;
     }
 

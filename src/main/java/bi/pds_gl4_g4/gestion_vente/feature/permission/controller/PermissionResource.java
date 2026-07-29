@@ -42,17 +42,17 @@ public class PermissionResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createPermission(
+    public ResponseEntity<PermissionDTO> createPermission(
             @RequestBody @Valid final PermissionDTO permissionDTO) {
-        final Integer createdId = permissionService.create(permissionDTO);
+        final PermissionDTO createdId = permissionService.create(permissionDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updatePermission(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<PermissionDTO> updatePermission(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final PermissionDTO permissionDTO) {
-        permissionService.update(id, permissionDTO);
-        return ResponseEntity.ok(id);
+        final PermissionDTO updatedDto = permissionService.update(id, permissionDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

@@ -42,17 +42,17 @@ public class EntrepriseResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createEntreprise(
+    public ResponseEntity<EntrepriseDTO> createEntreprise(
             @RequestBody @Valid final EntrepriseDTO entrepriseDTO) {
-        final Integer createdId = entrepriseService.create(entrepriseDTO);
+        final EntrepriseDTO createdId = entrepriseService.create(entrepriseDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateEntreprise(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<EntrepriseDTO> updateEntreprise(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final EntrepriseDTO entrepriseDTO) {
-        entrepriseService.update(id, entrepriseDTO);
-        return ResponseEntity.ok(id);
+        final EntrepriseDTO updatedDto = entrepriseService.update(id, entrepriseDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

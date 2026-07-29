@@ -41,16 +41,16 @@ public class AchatResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createAchat(@RequestBody @Valid final AchatDTO achatDTO) {
-        final Integer createdId = achatService.create(achatDTO);
+    public ResponseEntity<AchatDTO> createAchat(@RequestBody @Valid final AchatDTO achatDTO) {
+        final AchatDTO createdId = achatService.create(achatDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateAchat(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<AchatDTO> updateAchat(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final AchatDTO achatDTO) {
-        achatService.update(id, achatDTO);
-        return ResponseEntity.ok(id);
+        final AchatDTO updatedDto = achatService.update(id, achatDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

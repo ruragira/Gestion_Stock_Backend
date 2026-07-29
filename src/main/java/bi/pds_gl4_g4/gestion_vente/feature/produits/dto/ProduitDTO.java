@@ -1,5 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.feature.produits.dto;
 
+import bi.pds_gl4_g4.gestion_vente.feature.categorie.dto.CategorieDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+
 import java.math.BigDecimal;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -29,15 +32,14 @@ public class ProduitDTO {
     @Schema(type = "string", example = "96.08")
     private BigDecimal prixUnitaire;
 
-    @NotNull
-    private Integer quantite;
+    private Integer quantite = 0;
 
     @NotNull
     private Integer delais;
 
     @NotNull
-    private Integer categorie;
+    private CategorieDTO categorie;
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private Integer utilisateur;
+    private UtilisateurDTO utilisateur;
 }

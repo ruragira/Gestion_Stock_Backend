@@ -41,17 +41,17 @@ public class CommandeResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createCommande(
+    public ResponseEntity<CommandeDTO> createCommande(
             @RequestBody @Valid final CommandeDTO commandeDTO) {
-        final Integer createdId = commandeService.create(commandeDTO);
+        final CommandeDTO createdId = commandeService.create(commandeDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateCommande(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<CommandeDTO> updateCommande(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final CommandeDTO commandeDTO) {
-        commandeService.update(id, commandeDTO);
-        return ResponseEntity.ok(id);
+        final CommandeDTO updatedDto = commandeService.update(id, commandeDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

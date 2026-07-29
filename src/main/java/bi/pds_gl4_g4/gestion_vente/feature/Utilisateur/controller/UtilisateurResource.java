@@ -42,17 +42,17 @@ public class UtilisateurResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createUtilisateur(
+    public ResponseEntity<UtilisateurDTO> createUtilisateur(
             @RequestBody @Valid final UtilisateurDTO utilisateurDTO) {
-        final Integer createdId = utilisateurService.create(utilisateurDTO);
+        final UtilisateurDTO createdId = utilisateurService.create(utilisateurDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateUtilisateur(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<UtilisateurDTO> updateUtilisateur(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final UtilisateurDTO utilisateurDTO) {
-        utilisateurService.update(id, utilisateurDTO);
-        return ResponseEntity.ok(id);
+        final UtilisateurDTO updatedDto = utilisateurService.update(id, utilisateurDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

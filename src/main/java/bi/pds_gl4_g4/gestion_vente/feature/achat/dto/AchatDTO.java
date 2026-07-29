@@ -1,5 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.feature.achat.dto;
 
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.dto.FournisseurDTO;
+
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
@@ -27,10 +30,10 @@ public class AchatDTO {
     private BigDecimal prixTotal;
 
     @NotNull
-    private Integer produit;
+    private ProduitDTO produit;
 
     @NotNull
-    private Integer fournisseur;
+    private FournisseurDTO fournisseur;
 
     public Integer getId() {
         return id;
@@ -64,19 +67,19 @@ public class AchatDTO {
         this.prixTotal = prixTotal;
     }
 
-    public Integer getProduit() {
+    public ProduitDTO getProduit() {
         return produit;
     }
 
-    public void setProduit(final Integer produit) {
+    public void setProduit(final ProduitDTO produit) {
         this.produit = produit;
     }
 
-    public Integer getFournisseur() {
+    public FournisseurDTO getFournisseur() {
         return fournisseur;
     }
 
-    public void setFournisseur(final Integer fournisseur) {
+    public void setFournisseur(final FournisseurDTO fournisseur) {
         this.fournisseur = fournisseur;
     }
 

@@ -1,5 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.feature.groupepermission.dto;
 
+import bi.pds_gl4_g4.gestion_vente.feature.permission.dto.PermissionDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.dto.GroupeDTO;
+
 import jakarta.validation.constraints.NotNull;
 
 
@@ -8,10 +11,10 @@ public class GroupePermissionsDTO {
     private Integer id;
 
     @NotNull
-    private Integer groupe;
+    private GroupeDTO groupe;
 
     @NotNull
-    private Integer permission;
+    private PermissionDTO permission;
 
     public Integer getId() {
         return id;
@@ -21,19 +24,19 @@ public class GroupePermissionsDTO {
         this.id = id;
     }
 
-    public Integer getGroupe() {
+    public GroupeDTO getGroupe() {
         return groupe;
     }
 
-    public void setGroupe(final Integer groupe) {
+    public void setGroupe(final GroupeDTO groupe) {
         this.groupe = groupe;
     }
 
-    public Integer getPermission() {
+    public PermissionDTO getPermission() {
         return permission;
     }
 
-    public void setPermission(final Integer permission) {
+    public void setPermission(final PermissionDTO permission) {
         this.permission = permission;
     }
 

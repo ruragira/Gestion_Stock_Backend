@@ -42,18 +42,18 @@ public class GroupePermissionsResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createGroupePermissions(
+    public ResponseEntity<GroupePermissionsDTO> createGroupePermissions(
             @RequestBody @Valid final GroupePermissionsDTO groupePermissionsDTO) {
-        final Integer createdId = groupePermissionsService.create(groupePermissionsDTO);
+        final GroupePermissionsDTO createdId = groupePermissionsService.create(groupePermissionsDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateGroupePermissions(
+    public ResponseEntity<GroupePermissionsDTO> updateGroupePermissions(
             @PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final GroupePermissionsDTO groupePermissionsDTO) {
-        groupePermissionsService.update(id, groupePermissionsDTO);
-        return ResponseEntity.ok(id);
+        final GroupePermissionsDTO updatedDto = groupePermissionsService.update(id, groupePermissionsDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

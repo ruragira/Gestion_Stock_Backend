@@ -38,17 +38,19 @@ public class PermissionService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final PermissionDTO permissionDTO) {
+    public PermissionDTO create(final PermissionDTO permissionDTO) {
         final Permission permission = new Permission();
         mapToEntity(permissionDTO, permission);
-        return permissionRepository.save(permission).getId();
+        final Permission saved = permissionRepository.save(permission);
+        return mapToDTO(saved, new PermissionDTO());
     }
 
-    public void update(final Integer id, final PermissionDTO permissionDTO) {
+    public PermissionDTO update(final Integer id, final PermissionDTO permissionDTO) {
         final Permission permission = permissionRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(permissionDTO, permission);
-        permissionRepository.save(permission);
+        final Permission saved = permissionRepository.save(permission);
+        return mapToDTO(saved, new PermissionDTO());
     }
 
     public void delete(final Integer id) {

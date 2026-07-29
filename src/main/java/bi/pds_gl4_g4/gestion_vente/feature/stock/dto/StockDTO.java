@@ -1,5 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.feature.stock.dto;
 
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
+
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
@@ -22,10 +25,10 @@ public class StockDTO {
     private LocalDate dateExpiration;
 
     @NotNull
-    private Integer produit;
+    private ProduitDTO produit;
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private Integer utilisateur;
+    private UtilisateurDTO utilisateur;
 
     public Integer getId() {
         return id;
@@ -67,19 +70,19 @@ public class StockDTO {
         this.dateExpiration = dateExpiration;
     }
 
-    public Integer getProduit() {
+    public ProduitDTO getProduit() {
         return produit;
     }
 
-    public void setProduit(final Integer produit) {
+    public void setProduit(final ProduitDTO produit) {
         this.produit = produit;
     }
 
-    public Integer getUtilisateur() {
+    public UtilisateurDTO getUtilisateur() {
         return utilisateur;
     }
 
-    public void setUtilisateur(final Integer utilisateur) {
+    public void setUtilisateur(final UtilisateurDTO utilisateur) {
         this.utilisateur = utilisateur;
     }
 

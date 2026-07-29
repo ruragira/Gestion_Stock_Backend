@@ -41,16 +41,16 @@ public class StockResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createStock(@RequestBody @Valid final StockDTO stockDTO) {
-        final Integer createdId = stockService.create(stockDTO);
+    public ResponseEntity<StockDTO> createStock(@RequestBody @Valid final StockDTO stockDTO) {
+        final StockDTO createdId = stockService.create(stockDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateStock(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<StockDTO> updateStock(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final StockDTO stockDTO) {
-        stockService.update(id, stockDTO);
-        return ResponseEntity.ok(id);
+        final StockDTO updatedDto = stockService.update(id, stockDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

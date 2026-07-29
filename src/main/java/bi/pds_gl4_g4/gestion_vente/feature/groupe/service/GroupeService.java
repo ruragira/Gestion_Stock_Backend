@@ -38,17 +38,19 @@ public class GroupeService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final GroupeDTO groupeDTO) {
+    public GroupeDTO create(final GroupeDTO groupeDTO) {
         final Groupe groupe = new Groupe();
         mapToEntity(groupeDTO, groupe);
-        return groupeRepository.save(groupe).getId();
+        final Groupe saved = groupeRepository.save(groupe);
+        return mapToDTO(saved, new GroupeDTO());
     }
 
-    public void update(final Integer id, final GroupeDTO groupeDTO) {
+    public GroupeDTO update(final Integer id, final GroupeDTO groupeDTO) {
         final Groupe groupe = groupeRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(groupeDTO, groupe);
-        groupeRepository.save(groupe);
+        final Groupe saved = groupeRepository.save(groupe);
+        return mapToDTO(saved, new GroupeDTO());
     }
 
     public void delete(final Integer id) {

@@ -42,18 +42,18 @@ public class UtilisateurGroupesResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createUtilisateurGroupes(
+    public ResponseEntity<UtilisateurGroupesDTO> createUtilisateurGroupes(
             @RequestBody @Valid final UtilisateurGroupesDTO utilisateurGroupesDTO) {
-        final Integer createdId = utilisateurGroupesService.create(utilisateurGroupesDTO);
+        final UtilisateurGroupesDTO createdId = utilisateurGroupesService.create(utilisateurGroupesDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateUtilisateurGroupes(
+    public ResponseEntity<UtilisateurGroupesDTO> updateUtilisateurGroupes(
             @PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final UtilisateurGroupesDTO utilisateurGroupesDTO) {
-        utilisateurGroupesService.update(id, utilisateurGroupesDTO);
-        return ResponseEntity.ok(id);
+        final UtilisateurGroupesDTO updatedDto = utilisateurGroupesService.update(id, utilisateurGroupesDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

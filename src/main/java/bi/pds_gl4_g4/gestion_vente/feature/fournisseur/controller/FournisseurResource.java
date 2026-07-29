@@ -42,17 +42,17 @@ public class FournisseurResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createFournisseur(
+    public ResponseEntity<FournisseurDTO> createFournisseur(
             @RequestBody @Valid final FournisseurDTO fournisseurDTO) {
-        final Integer createdId = fournisseurService.create(fournisseurDTO);
+        final FournisseurDTO createdId = fournisseurService.create(fournisseurDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateFournisseur(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<FournisseurDTO> updateFournisseur(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final FournisseurDTO fournisseurDTO) {
-        fournisseurService.update(id, fournisseurDTO);
-        return ResponseEntity.ok(id);
+        final FournisseurDTO updatedDto = fournisseurService.update(id, fournisseurDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

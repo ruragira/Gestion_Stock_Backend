@@ -33,17 +33,19 @@ public class EntrepriseService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final EntrepriseDTO entrepriseDTO) {
+    public EntrepriseDTO create(final EntrepriseDTO entrepriseDTO) {
         final Entreprise entreprise = new Entreprise();
         mapToEntity(entrepriseDTO, entreprise);
-        return entrepriseRepository.save(entreprise).getId();
+        final Entreprise saved = entrepriseRepository.save(entreprise);
+        return mapToDTO(saved, new EntrepriseDTO());
     }
 
-    public void update(final Integer id, final EntrepriseDTO entrepriseDTO) {
+    public EntrepriseDTO update(final Integer id, final EntrepriseDTO entrepriseDTO) {
         final Entreprise entreprise = entrepriseRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(entrepriseDTO, entreprise);
-        entrepriseRepository.save(entreprise);
+        final Entreprise saved = entrepriseRepository.save(entreprise);
+        return mapToDTO(saved, new EntrepriseDTO());
     }
 
     public void delete(final Integer id) {

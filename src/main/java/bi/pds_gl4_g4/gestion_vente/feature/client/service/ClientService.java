@@ -38,17 +38,19 @@ public class ClientService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final ClientDTO clientDTO) {
+    public ClientDTO create(final ClientDTO clientDTO) {
         final Client client = new Client();
         mapToEntity(clientDTO, client);
-        return clientRepository.save(client).getId();
+        final Client saved = clientRepository.save(client);
+        return mapToDTO(saved, new ClientDTO());
     }
 
-    public void update(final Integer id, final ClientDTO clientDTO) {
+    public ClientDTO update(final Integer id, final ClientDTO clientDTO) {
         final Client client = clientRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(clientDTO, client);
-        clientRepository.save(client);
+        final Client saved = clientRepository.save(client);
+        return mapToDTO(saved, new ClientDTO());
     }
 
     public void delete(final Integer id) {

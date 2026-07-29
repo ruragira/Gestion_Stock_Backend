@@ -1,5 +1,7 @@
 package bi.pds_gl4_g4.gestion_vente.feature.paiment.dto;
 
+import bi.pds_gl4_g4.gestion_vente.feature.commande.dto.CommandeDTO;
+
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
@@ -24,7 +26,7 @@ public class PaiementDTO {
     private BigDecimal montant;
 
     @NotNull
-    private Integer commande;
+    private CommandeDTO commande;
 
     public Integer getId() {
         return id;
@@ -50,11 +52,11 @@ public class PaiementDTO {
         this.montant = montant;
     }
 
-    public Integer getCommande() {
+    public CommandeDTO getCommande() {
         return commande;
     }
 
-    public void setCommande(final Integer commande) {
+    public void setCommande(final CommandeDTO commande) {
         this.commande = commande;
     }
 

@@ -41,17 +41,17 @@ public class CategorieResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createCategorie(
+    public ResponseEntity<CategorieDTO> createCategorie(
             @RequestBody @Valid final CategorieDTO categorieDTO) {
-        final Integer createdId = categorieService.create(categorieDTO);
+        final CategorieDTO createdId = categorieService.create(categorieDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateCategorie(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<CategorieDTO> updateCategorie(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final CategorieDTO categorieDTO) {
-        categorieService.update(id, categorieDTO);
-        return ResponseEntity.ok(id);
+        final CategorieDTO updatedDto = categorieService.update(id, categorieDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

@@ -1,5 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.feature.stock.service;
 
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
+
 import java.util.List;
 
 import org.springframework.context.ApplicationEventPublisher;
@@ -52,20 +55,22 @@ public class StockService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final StockDTO stockDTO) {
+    public StockDTO create(final StockDTO stockDTO) {
         final Stock stock = new Stock();
         mapToEntity(stockDTO, stock);
         String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
         Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
         stock.setUtilisateur(currentUtilisateur);
-        return stockRepository.save(stock).getId();
+        final Stock saved = stockRepository.save(stock);
+        return mapToDTO(saved, new StockDTO());
     }
 
-    public void update(final Integer id, final StockDTO stockDTO) {
+    public StockDTO update(final Integer id, final StockDTO stockDTO) {
         final Stock stock = stockRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(stockDTO, stock);
-        stockRepository.save(stock);
+        final Stock saved = stockRepository.save(stock);
+        return mapToDTO(saved, new StockDTO());
     }
 
     public void delete(final Integer id) {
@@ -81,8 +86,20 @@ public class StockService {
         stockDTO.setQuantiteInitiale(stock.getQuantiteInitiale());
         stockDTO.setQuantite(stock.getQuantite());
         stockDTO.setDateExpiration(stock.getDateExpiration());
-        stockDTO.setProduit(stock.getProduit() == null ? null : stock.getProduit().getId());
-        stockDTO.setUtilisateur(stock.getUtilisateur() == null ? null : stock.getUtilisateur().getId());
+        if (stock.getProduit() != null) {
+            ProduitDTO nestedDTO = new ProduitDTO();
+            nestedDTO.setId(stock.getProduit().getId());
+            stockDTO.setProduit(nestedDTO);
+        } else {
+            stockDTO.setProduit(null);
+        }
+        if (stock.getUtilisateur() != null) {
+            UtilisateurDTO nestedDTO = new UtilisateurDTO();
+            nestedDTO.setId(stock.getUtilisateur().getId());
+            stockDTO.setUtilisateur(nestedDTO);
+        } else {
+            stockDTO.setUtilisateur(null);
+        }
         return stockDTO;
     }
 
@@ -91,7 +108,7 @@ public class StockService {
         stock.setQuantiteInitiale(stockDTO.getQuantiteInitiale());
         stock.setQuantite(stockDTO.getQuantite());
         stock.setDateExpiration(stockDTO.getDateExpiration());
-        final Produit produit = stockDTO.getProduit() == null ? null : produitRepository.findById(stockDTO.getProduit())
+        final Produit produit = (stockDTO.getProduit() == null || stockDTO.getProduit().getId() == null) ? null : produitRepository.findById(stockDTO.getProduit().getId())
                 .orElseThrow(() -> new NotFoundException("produit not found"));
         stock.setProduit(produit);
         return stock;

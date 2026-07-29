@@ -41,16 +41,16 @@ public class GroupeResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createGroupe(@RequestBody @Valid final GroupeDTO groupeDTO) {
-        final Integer createdId = groupeService.create(groupeDTO);
+    public ResponseEntity<GroupeDTO> createGroupe(@RequestBody @Valid final GroupeDTO groupeDTO) {
+        final GroupeDTO createdId = groupeService.create(groupeDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateGroupe(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<GroupeDTO> updateGroupe(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final GroupeDTO groupeDTO) {
-        groupeService.update(id, groupeDTO);
-        return ResponseEntity.ok(id);
+        final GroupeDTO updatedDto = groupeService.update(id, groupeDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

@@ -41,16 +41,16 @@ public class VenteResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createVente(@RequestBody @Valid final VenteDTO venteDTO) {
-        final Integer createdId = venteService.create(venteDTO);
+    public ResponseEntity<VenteDTO> createVente(@RequestBody @Valid final VenteDTO venteDTO) {
+        final VenteDTO createdId = venteService.create(venteDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateVente(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<VenteDTO> updateVente(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final VenteDTO venteDTO) {
-        venteService.update(id, venteDTO);
-        return ResponseEntity.ok(id);
+        final VenteDTO updatedDto = venteService.update(id, venteDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

@@ -1,5 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.feature.achat.service;
 
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.dto.FournisseurDTO;
+
 import java.util.List;
 
 import org.springframework.context.event.EventListener;
@@ -47,17 +50,19 @@ public class AchatService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final AchatDTO achatDTO) {
+    public AchatDTO create(final AchatDTO achatDTO) {
         final Achat achat = new Achat();
         mapToEntity(achatDTO, achat);
-        return achatRepository.save(achat).getId();
+        final Achat saved = achatRepository.save(achat);
+        return mapToDTO(saved, new AchatDTO());
     }
 
-    public void update(final Integer id, final AchatDTO achatDTO) {
+    public AchatDTO update(final Integer id, final AchatDTO achatDTO) {
         final Achat achat = achatRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(achatDTO, achat);
-        achatRepository.save(achat);
+        final Achat saved = achatRepository.save(achat);
+        return mapToDTO(saved, new AchatDTO());
     }
 
     public void delete(final Integer id) {
@@ -71,8 +76,20 @@ public class AchatService {
         achatDTO.setDateAchat(achat.getDateAchat());
         achatDTO.setQuantite(achat.getQuantite());
         achatDTO.setPrixTotal(achat.getPrixTotal());
-        achatDTO.setProduit(achat.getProduit() == null ? null : achat.getProduit().getId());
-        achatDTO.setFournisseur(achat.getFournisseur() == null ? null : achat.getFournisseur().getId());
+        if (achat.getProduit() != null) {
+            ProduitDTO nestedDTO = new ProduitDTO();
+            nestedDTO.setId(achat.getProduit().getId());
+            achatDTO.setProduit(nestedDTO);
+        } else {
+            achatDTO.setProduit(null);
+        }
+        if (achat.getFournisseur() != null) {
+            FournisseurDTO nestedDTO = new FournisseurDTO();
+            nestedDTO.setId(achat.getFournisseur().getId());
+            achatDTO.setFournisseur(nestedDTO);
+        } else {
+            achatDTO.setFournisseur(null);
+        }
         return achatDTO;
     }
 
@@ -80,10 +97,10 @@ public class AchatService {
         achat.setDateAchat(achatDTO.getDateAchat());
         achat.setQuantite(achatDTO.getQuantite());
         achat.setPrixTotal(achatDTO.getPrixTotal());
-        final Produit produit = achatDTO.getProduit() == null ? null : produitRepository.findById(achatDTO.getProduit())
+        final Produit produit = (achatDTO.getProduit() == null || achatDTO.getProduit().getId() == null) ? null : produitRepository.findById(achatDTO.getProduit().getId())
                 .orElseThrow(() -> new NotFoundException("produit not found"));
         achat.setProduit(produit);
-        final Fournisseur fournisseur = achatDTO.getFournisseur() == null ? null : fournisseurRepository.findById(achatDTO.getFournisseur())
+        final Fournisseur fournisseur = (achatDTO.getFournisseur() == null || achatDTO.getFournisseur().getId() == null) ? null : fournisseurRepository.findById(achatDTO.getFournisseur().getId())
                 .orElseThrow(() -> new NotFoundException("fournisseur not found"));
         achat.setFournisseur(fournisseur);
         return achat;

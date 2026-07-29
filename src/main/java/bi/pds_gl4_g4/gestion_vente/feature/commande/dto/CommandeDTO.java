@@ -1,5 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.feature.commande.dto;
 
+import bi.pds_gl4_g4.gestion_vente.feature.client.dto.ClientDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
@@ -30,10 +33,10 @@ public class CommandeDTO {
     private BigDecimal totalPaye;
 
     @NotNull
-    private Integer client;
+    private ClientDTO client;
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private Integer utilisateur;
+    private UtilisateurDTO utilisateur;
 
     public Integer getId() {
         return id;
@@ -67,19 +70,19 @@ public class CommandeDTO {
         this.totalPaye = totalPaye;
     }
 
-    public Integer getClient() {
+    public ClientDTO getClient() {
         return client;
     }
 
-    public void setClient(final Integer client) {
+    public void setClient(final ClientDTO client) {
         this.client = client;
     }
 
-    public Integer getUtilisateur() {
+    public UtilisateurDTO getUtilisateur() {
         return utilisateur;
     }
 
-    public void setUtilisateur(final Integer utilisateur) {
+    public void setUtilisateur(final UtilisateurDTO utilisateur) {
         this.utilisateur = utilisateur;
     }
 

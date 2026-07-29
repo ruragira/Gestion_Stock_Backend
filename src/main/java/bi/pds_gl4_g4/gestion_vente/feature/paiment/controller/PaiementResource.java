@@ -41,17 +41,17 @@ public class PaiementResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createPaiement(
+    public ResponseEntity<PaiementDTO> createPaiement(
             @RequestBody @Valid final PaiementDTO paiementDTO) {
-        final Integer createdId = paiementService.create(paiementDTO);
+        final PaiementDTO createdId = paiementService.create(paiementDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updatePaiement(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<PaiementDTO> updatePaiement(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final PaiementDTO paiementDTO) {
-        paiementService.update(id, paiementDTO);
-        return ResponseEntity.ok(id);
+        final PaiementDTO updatedDto = paiementService.update(id, paiementDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

@@ -1,5 +1,7 @@
 package bi.pds_gl4_g4.gestion_vente.feature.produits.dto;
 
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+
 import java.math.BigDecimal;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -36,7 +38,7 @@ public class OutProduitDTO {
     private Integer delais;
 
     @NotNull
-    private Integer utilisateur;
+    private UtilisateurDTO utilisateur;
 
     private CategorieDTO categorie;
 }
