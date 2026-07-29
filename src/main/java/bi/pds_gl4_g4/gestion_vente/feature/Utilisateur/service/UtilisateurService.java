@@ -1,14 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service

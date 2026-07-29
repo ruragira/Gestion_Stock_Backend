@@ -1,14 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.client.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.client.entity.Client;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteClient;
-import bi.pds_gl4_g4.gestion_vente.feature.client.dto.ClientDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.client.repository.ClientRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteClient;
+import bi.pds_gl4_g4.gestion_vente.feature.client.dto.ClientDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.client.entity.Client;
+import bi.pds_gl4_g4.gestion_vente.feature.client.repository.ClientRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service

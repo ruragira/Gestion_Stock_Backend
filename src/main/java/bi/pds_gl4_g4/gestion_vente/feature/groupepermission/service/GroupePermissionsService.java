@@ -1,20 +1,22 @@
 package bi.pds_gl4_g4.gestion_vente.feature.groupepermission.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.groupe.entity.Groupe;
-import bi.pds_gl4_g4.gestion_vente.feature.groupepermission.entity.GroupePermissions;
-import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteGroupe;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeletePermission;
-import bi.pds_gl4_g4.gestion_vente.feature.groupepermission.dto.GroupePermissionsDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.groupepermission.repository.GroupePermissionsRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.groupe.repository.GroupeRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.permission.repository.PermissionRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
-import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 import java.util.List;
+
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteGroupe;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeletePermission;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.entity.Groupe;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.repository.GroupeRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.groupepermission.dto.GroupePermissionsDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.groupepermission.entity.GroupePermissions;
+import bi.pds_gl4_g4.gestion_vente.feature.groupepermission.repository.GroupePermissionsRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.repository.PermissionRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 
 
 @Service

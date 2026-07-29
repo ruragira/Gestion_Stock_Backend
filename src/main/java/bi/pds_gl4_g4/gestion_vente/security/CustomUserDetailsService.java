@@ -1,13 +1,14 @@
 package bi.pds_gl4_g4.gestion_vente.security;
 
 
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor

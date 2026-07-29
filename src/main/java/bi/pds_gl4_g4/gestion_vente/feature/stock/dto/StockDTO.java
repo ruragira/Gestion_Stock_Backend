@@ -1,8 +1,9 @@
 package bi.pds_gl4_g4.gestion_vente.feature.stock.dto;
 
-import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+
+import jakarta.validation.constraints.NotNull;
 
 
 public class StockDTO {

@@ -3,8 +3,6 @@ package bi.pds_gl4_g4.gestion_vente.feature.categorie.dto;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 @Data
 //@RequiredArgsConstructor

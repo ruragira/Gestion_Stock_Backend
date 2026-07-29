@@ -1,12 +1,14 @@
 package bi.pds_gl4_g4.gestion_vente.feature.entreprise.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.entreprise.entity.Entreprise;
-import bi.pds_gl4_g4.gestion_vente.feature.entreprise.dto.EntrepriseDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.entreprise.repository.EntrepriseRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.feature.entreprise.dto.EntrepriseDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.entreprise.entity.Entreprise;
+import bi.pds_gl4_g4.gestion_vente.feature.entreprise.repository.EntrepriseRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service

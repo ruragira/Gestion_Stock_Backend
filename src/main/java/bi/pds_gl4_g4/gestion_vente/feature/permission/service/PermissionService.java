@@ -1,14 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.permission.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeletePermission;
-import bi.pds_gl4_g4.gestion_vente.feature.permission.dto.PermissionDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.permission.repository.PermissionRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeletePermission;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.dto.PermissionDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.repository.PermissionRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service

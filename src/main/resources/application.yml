@@ -1,12 +1,8 @@
 spring:
   datasource:
-    url: jdbc:mariadb://localhost:3306/pds #jdbc:h2:mem:gestionStock
-    username: pds #sa
-    password: pds
-    hikari:
-      connection-timeout: 30000
-      maximum-pool-size: 10
-    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:h2:mem:gestionStock
+    username: sa
+    password:
   jpa:
     hibernate:
       ddl-auto: update
@@ -33,11 +29,10 @@ springdoc:
   pathsToMatch: /, /api/**
 app:
   jwt:
-     secret: fWuBs0+sOZDsVgtK9CJjIvfm+gJ8FDWtD+fDG4dnPNTU2mc+DOretBsi36qubKyG
-     expiration-ms: 86400000
+    secret: fWuBs0+sOZDsVgtK9CJjIvfm+gJ8FDWtD+fDG4dnPNTU2mc+DOretBsi36qubKyG
+    expiration-ms: 86400000
 server:
   port: 8080
-
 
 #spring:
 #  datasource:

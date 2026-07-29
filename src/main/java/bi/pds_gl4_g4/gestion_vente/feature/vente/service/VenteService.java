@@ -1,20 +1,22 @@
 package bi.pds_gl4_g4.gestion_vente.feature.vente.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.commande.entity.Commande;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
-import bi.pds_gl4_g4.gestion_vente.feature.vente.entity.Vente;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCommande;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
-import bi.pds_gl4_g4.gestion_vente.feature.vente.dto.VenteDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.commande.repository.CommandeRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.vente.repository.VenteRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
-import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 import java.util.List;
+
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCommande;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.entity.Commande;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.repository.CommandeRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.vente.dto.VenteDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.vente.entity.Vente;
+import bi.pds_gl4_g4.gestion_vente.feature.vente.repository.VenteRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 
 
 @Service

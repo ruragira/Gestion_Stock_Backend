@@ -1,23 +1,26 @@
 package bi.pds_gl4_g4.gestion_vente.feature.produits.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.categorie.dto.CategorieDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.categorie.entity.Categorie;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCategorie;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.categorie.repository.CategorieRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
-import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCategorie;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.categorie.dto.CategorieDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.categorie.entity.Categorie;
+import bi.pds_gl4_g4.gestion_vente.feature.categorie.repository.CategorieRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.OutProduitDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 
 
 @Service
@@ -40,9 +43,7 @@ public class ProduitService {
 
     public List<ProduitDTO> findAll() {
         final List<Produit> produits = produitRepository.findAll(Sort.by("id"));
-        return produits.stream()
-                .map(produit -> mapToDTO(produit, new ProduitDTO()))
-                .toList();
+        return produits.stream().map(produit -> mapToDTO(produit, new ProduitDTO())).toList();
     }
 
     public ProduitDTO get(final Integer id) {
@@ -81,10 +82,6 @@ public class ProduitService {
         produitDTO.setDelais(produit.getDelais());
         produitDTO.setCategorie(produit.getCategorie() == null ? null : produit.getCategorie().getId());
         produitDTO.setUtilisateur(produit.getUtilisateur() == null ? null : produit.getUtilisateur().getId());
-
-        produitDTO.setCategorieDTO(produit.getCategorie() == null ? null :  new CategorieDTO(produit.getCategorie().getNom(), produit.getCategorie().getDescription()));
-
-
         return produitDTO;
     }
 

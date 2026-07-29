@@ -1,5 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.feature.achat.entity;
 
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+
 import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.entity.Fournisseur;
 import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
 import jakarta.persistence.Column;
@@ -10,8 +13,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import java.math.BigDecimal;
-import java.time.OffsetDateTime;
 
 
 @Entity

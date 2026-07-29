@@ -1,9 +1,10 @@
 package bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository;
 
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Optional;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
 
 
 public interface UtilisateurRepository extends JpaRepository<Utilisateur, Integer> {

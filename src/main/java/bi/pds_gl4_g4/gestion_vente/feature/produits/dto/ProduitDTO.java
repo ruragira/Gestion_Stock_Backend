@@ -1,14 +1,14 @@
 package bi.pds_gl4_g4.gestion_vente.feature.produits.dto;
 
-import bi.pds_gl4_g4.gestion_vente.feature.categorie.dto.CategorieDTO;
+import java.math.BigDecimal;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
+
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-
-import java.math.BigDecimal;
 
 @Data
 public class ProduitDTO {
@@ -39,6 +39,4 @@ public class ProduitDTO {
 
     @NotNull
     private Integer utilisateur;
-
-    private CategorieDTO categorieDTO;
 }

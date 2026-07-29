@@ -1,22 +1,24 @@
 package bi.pds_gl4_g4.gestion_vente.feature.stock.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
-import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteStock;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.stock.dto.StockDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.stock.repository.StockRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
-import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteStock;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.dto.StockDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.repository.StockRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 
 
 @Service

@@ -1,20 +1,22 @@
 package bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.entity.UtilisateurPermissions;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeletePermission;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.dto.UtilisateurPermissionsDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.permission.repository.PermissionRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.repository.UtilisateurPermissionsRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
-import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 import java.util.List;
+
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeletePermission;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.repository.PermissionRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.dto.UtilisateurPermissionsDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.entity.UtilisateurPermissions;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.repository.UtilisateurPermissionsRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 
 
 @Service

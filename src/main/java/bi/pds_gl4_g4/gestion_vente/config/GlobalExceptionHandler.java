@@ -1,13 +1,13 @@
 package bi.pds_gl4_g4.gestion_vente.config;
 
-import bi.pds_gl4_g4.gestion_vente.exception.BadRequestException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
-import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import bi.pds_gl4_g4.gestion_vente.exception.BadRequestException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {

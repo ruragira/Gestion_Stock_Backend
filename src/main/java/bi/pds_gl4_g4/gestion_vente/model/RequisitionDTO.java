@@ -1,7 +1,8 @@
 package bi.pds_gl4_g4.gestion_vente.model;
 
-import jakarta.validation.constraints.NotNull;
 import java.time.OffsetDateTime;
+
+import jakarta.validation.constraints.NotNull;
 
 
 public class RequisitionDTO {

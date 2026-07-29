@@ -1,14 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.groupe.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.groupe.entity.Groupe;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteGroupe;
-import bi.pds_gl4_g4.gestion_vente.feature.groupe.dto.GroupeDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.groupe.repository.GroupeRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteGroupe;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.dto.GroupeDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.entity.Groupe;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.repository.GroupeRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service

@@ -1,10 +1,12 @@
 package bi.pds_gl4_g4.gestion_vente.feature.vente.dto;
 
+import java.math.BigDecimal;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
+
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
-import java.math.BigDecimal;
 
 
 public class VenteDTO {

@@ -1,20 +1,22 @@
 package bi.pds_gl4_g4.gestion_vente.feature.achat.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.achat.entity.Achat;
-import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.entity.Fournisseur;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteFournisseur;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
-import bi.pds_gl4_g4.gestion_vente.feature.achat.dto.AchatDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.achat.repository.AchatRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.repository.FournisseurRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
-import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 import java.util.List;
+
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteFournisseur;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
+import bi.pds_gl4_g4.gestion_vente.feature.achat.dto.AchatDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.achat.entity.Achat;
+import bi.pds_gl4_g4.gestion_vente.feature.achat.repository.AchatRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.entity.Fournisseur;
+import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.repository.FournisseurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 
 
 @Service
