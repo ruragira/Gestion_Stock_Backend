@@ -1,5 +1,7 @@
 package bi.pds_gl4_g4.gestion_vente.domain;
 
+import java.time.OffsetDateTime;
+
 import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
 import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
 import jakarta.persistence.Column;
@@ -10,7 +12,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import java.time.OffsetDateTime;
 
 
 @Entity

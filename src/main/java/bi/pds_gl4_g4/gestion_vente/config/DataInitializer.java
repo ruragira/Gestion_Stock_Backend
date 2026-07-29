@@ -1,12 +1,13 @@
 package bi.pds_gl4_g4.gestion_vente.config;
 
 
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import lombok.RequiredArgsConstructor;
 
 @Component
 @RequiredArgsConstructor

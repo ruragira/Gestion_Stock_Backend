@@ -15,15 +15,9 @@ spring:
 
   # --- Option B : H2 en mémoire (décommenter pour tests rapides) ---
   datasource:
-    url: jdbc:h2:mem:gestionStock;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    url: jdbc:h2:mem:gestionStock
     username: sa
     password:
-    driver-class-name: org.h2.Driver
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
-
   jpa:
     hibernate:
       ddl-auto: update
@@ -50,10 +44,16 @@ springdoc:
 app:
   jwt:
     secret: fWuBs0+sOZDsVgtK9CJjIvfm+gJ8FDWtD+fDG4dnPNTU2mc+DOretBsi36qubKyG
-    # Access token : 15 minutes
-    expiration-ms: 3600000
-    # Refresh token : 7 jours
-    refresh-expiration-ms: 604800000
-
+    expiration-ms: 86400000
 server:
   port: 8080
+
+#spring:
+#  datasource:
+#    url: jdbc:mariadb://localhost:3306/pds #jdbc:h2:mem:gestionStock
+#    username: pds #sa
+#    password: pds
+#    hikari:
+#      connection-timeout: 30000
+#      maximum-pool-size: 10
+#    driver-class-name: org.mariadb.jdbc.Driver

@@ -1,16 +1,28 @@
 package bi.pds_gl4_g4.gestion_vente.feature.categorie.controller;
 
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import bi.pds_gl4_g4.gestion_vente.feature.categorie.dto.CategorieDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.categorie.service.CategorieService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
-import java.util.List;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> main
 @RestController
 @RequestMapping(value = "/api/categories", produces = MediaType.APPLICATION_JSON_VALUE)
 public class CategorieResource {
@@ -33,17 +45,17 @@ public class CategorieResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createCategorie(
+    public ResponseEntity<CategorieDTO> createCategorie(
             @RequestBody @Valid final CategorieDTO categorieDTO) {
-        final Integer createdId = categorieService.create(categorieDTO);
+        final CategorieDTO createdId = categorieService.create(categorieDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateCategorie(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<CategorieDTO> updateCategorie(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final CategorieDTO categorieDTO) {
-        categorieService.update(id, categorieDTO);
-        return ResponseEntity.ok(id);
+        final CategorieDTO updatedDto = categorieService.update(id, categorieDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

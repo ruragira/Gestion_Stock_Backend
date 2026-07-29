@@ -1,7 +1,7 @@
 package bi.pds_gl4_g4.gestion_vente.feature.groupepermission.entity;
 
-import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
 import bi.pds_gl4_g4.gestion_vente.feature.groupe.entity.Groupe;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

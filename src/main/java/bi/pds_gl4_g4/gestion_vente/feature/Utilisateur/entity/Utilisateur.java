@@ -1,19 +1,25 @@
 package bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import bi.pds_gl4_g4.gestion_vente.domain.Requisition;
-import bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.entity.UtilisateurGroupes;
-import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.entity.UtilisateurPermissions;
 import bi.pds_gl4_g4.gestion_vente.feature.commande.entity.Commande;
 import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
 import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
-import jakarta.persistence.*;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.entity.UtilisateurGroupes;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.entity.UtilisateurPermissions;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.util.HashSet;
-import java.util.Set;
 
 
 @Entity

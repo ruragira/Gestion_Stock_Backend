@@ -1,20 +1,25 @@
 package bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.entity.UtilisateurPermissions;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeletePermission;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.dto.UtilisateurPermissionsDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.permission.repository.PermissionRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.repository.UtilisateurPermissionsRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
-import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.dto.PermissionDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+
 import java.util.List;
+
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeletePermission;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.entity.Permission;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.repository.PermissionRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.dto.UtilisateurPermissionsDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.entity.UtilisateurPermissions;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.repository.UtilisateurPermissionsRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 
 
 @Service
@@ -46,18 +51,22 @@ public class UtilisateurPermissionsService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final UtilisateurPermissionsDTO utilisateurPermissionsDTO) {
+    public UtilisateurPermissionsDTO create(final UtilisateurPermissionsDTO utilisateurPermissionsDTO) {
         final UtilisateurPermissions utilisateurPermissions = new UtilisateurPermissions();
         mapToEntity(utilisateurPermissionsDTO, utilisateurPermissions);
-        return utilisateurPermissionsRepository.save(utilisateurPermissions).getId();
+        String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
+        Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
+        utilisateurPermissions.setUtilisateur(currentUtilisateur);
+        final UtilisateurPermissions saved = utilisateurPermissionsRepository.save(utilisateurPermissions);
+        return mapToDTO(saved, new UtilisateurPermissionsDTO());
     }
 
-    public void update(final Integer id,
-            final UtilisateurPermissionsDTO utilisateurPermissionsDTO) {
+    public UtilisateurPermissionsDTO update(final Integer id, final UtilisateurPermissionsDTO utilisateurPermissionsDTO) {
         final UtilisateurPermissions utilisateurPermissions = utilisateurPermissionsRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(utilisateurPermissionsDTO, utilisateurPermissions);
-        utilisateurPermissionsRepository.save(utilisateurPermissions);
+        final UtilisateurPermissions saved = utilisateurPermissionsRepository.save(utilisateurPermissions);
+        return mapToDTO(saved, new UtilisateurPermissionsDTO());
     }
 
     public void delete(final Integer id) {
@@ -69,18 +78,28 @@ public class UtilisateurPermissionsService {
     private UtilisateurPermissionsDTO mapToDTO(final UtilisateurPermissions utilisateurPermissions,
             final UtilisateurPermissionsDTO utilisateurPermissionsDTO) {
         utilisateurPermissionsDTO.setId(utilisateurPermissions.getId());
-        utilisateurPermissionsDTO.setUtilisateur(utilisateurPermissions.getUtilisateur() == null ? null : utilisateurPermissions.getUtilisateur().getId());
-        utilisateurPermissionsDTO.setPermission(utilisateurPermissions.getPermission() == null ? null : utilisateurPermissions.getPermission().getId());
+        if (utilisateurPermissions.getUtilisateur() != null) {
+            UtilisateurDTO nestedDTO = new UtilisateurDTO();
+            nestedDTO.setId(utilisateurPermissions.getUtilisateur().getId());
+            utilisateurPermissionsDTO.setUtilisateur(nestedDTO);
+        } else {
+            utilisateurPermissionsDTO.setUtilisateur(null);
+        }
+        if (utilisateurPermissions.getPermission() != null) {
+            PermissionDTO nestedDTO = new PermissionDTO();
+            nestedDTO.setId(utilisateurPermissions.getPermission().getId());
+            utilisateurPermissionsDTO.setPermission(nestedDTO);
+        } else {
+            utilisateurPermissionsDTO.setPermission(null);
+        }
         return utilisateurPermissionsDTO;
     }
 
     private UtilisateurPermissions mapToEntity(
             final UtilisateurPermissionsDTO utilisateurPermissionsDTO,
             final UtilisateurPermissions utilisateurPermissions) {
-        final Utilisateur utilisateur = utilisateurPermissionsDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(utilisateurPermissionsDTO.getUtilisateur())
-                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
-        utilisateurPermissions.setUtilisateur(utilisateur);
-        final Permission permission = utilisateurPermissionsDTO.getPermission() == null ? null : permissionRepository.findById(utilisateurPermissionsDTO.getPermission())
+
+        final Permission permission = (utilisateurPermissionsDTO.getPermission() == null || utilisateurPermissionsDTO.getPermission().getId() == null) ? null : permissionRepository.findById(utilisateurPermissionsDTO.getPermission().getId())
                 .orElseThrow(() -> new NotFoundException("permission not found"));
         utilisateurPermissions.setPermission(permission);
         return utilisateurPermissions;

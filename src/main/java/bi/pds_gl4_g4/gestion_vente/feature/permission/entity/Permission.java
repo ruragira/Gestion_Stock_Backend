@@ -1,15 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.permission.entity;
 
-import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.entity.UtilisateurPermissions;
+import java.util.HashSet;
+import java.util.Set;
+
 import bi.pds_gl4_g4.gestion_vente.feature.groupepermission.entity.GroupePermissions;
+import bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.entity.UtilisateurPermissions;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import java.util.HashSet;
-import java.util.Set;
 
 
 @Entity

@@ -1,14 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.fournisseur.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.entity.Fournisseur;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteFournisseur;
-import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.dto.FournisseurDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.repository.FournisseurRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteFournisseur;
+import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.dto.FournisseurDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.entity.Fournisseur;
+import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.repository.FournisseurRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service
@@ -36,17 +38,19 @@ public class FournisseurService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final FournisseurDTO fournisseurDTO) {
+    public FournisseurDTO create(final FournisseurDTO fournisseurDTO) {
         final Fournisseur fournisseur = new Fournisseur();
         mapToEntity(fournisseurDTO, fournisseur);
-        return fournisseurRepository.save(fournisseur).getId();
+        final Fournisseur saved = fournisseurRepository.save(fournisseur);
+        return mapToDTO(saved, new FournisseurDTO());
     }
 
-    public void update(final Integer id, final FournisseurDTO fournisseurDTO) {
+    public FournisseurDTO update(final Integer id, final FournisseurDTO fournisseurDTO) {
         final Fournisseur fournisseur = fournisseurRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(fournisseurDTO, fournisseur);
-        fournisseurRepository.save(fournisseur);
+        final Fournisseur saved = fournisseurRepository.save(fournisseur);
+        return mapToDTO(saved, new FournisseurDTO());
     }
 
     public void delete(final Integer id) {

@@ -1,20 +1,25 @@
 package bi.pds_gl4_g4.gestion_vente.feature.vente.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.commande.entity.Commande;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
-import bi.pds_gl4_g4.gestion_vente.feature.vente.entity.Vente;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCommande;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
-import bi.pds_gl4_g4.gestion_vente.feature.vente.dto.VenteDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.commande.repository.CommandeRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.vente.repository.VenteRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
-import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.dto.CommandeDTO;
+
 import java.util.List;
+
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCommande;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteProduit;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.entity.Commande;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.repository.CommandeRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.vente.dto.VenteDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.vente.entity.Vente;
+import bi.pds_gl4_g4.gestion_vente.feature.vente.repository.VenteRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 
 
 @Service
@@ -45,17 +50,19 @@ public class VenteService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final VenteDTO venteDTO) {
+    public VenteDTO create(final VenteDTO venteDTO) {
         final Vente vente = new Vente();
         mapToEntity(venteDTO, vente);
-        return venteRepository.save(vente).getId();
+        final Vente saved = venteRepository.save(vente);
+        return mapToDTO(saved, new VenteDTO());
     }
 
-    public void update(final Integer id, final VenteDTO venteDTO) {
+    public VenteDTO update(final Integer id, final VenteDTO venteDTO) {
         final Vente vente = venteRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(venteDTO, vente);
-        venteRepository.save(vente);
+        final Vente saved = venteRepository.save(vente);
+        return mapToDTO(saved, new VenteDTO());
     }
 
     public void delete(final Integer id) {
@@ -68,18 +75,30 @@ public class VenteService {
         venteDTO.setId(vente.getId());
         venteDTO.setQuantite(vente.getQuantite());
         venteDTO.setTotal(vente.getTotal());
-        venteDTO.setProduit(vente.getProduit() == null ? null : vente.getProduit().getId());
-        venteDTO.setCommande(vente.getCommande() == null ? null : vente.getCommande().getId());
+        if (vente.getProduit() != null) {
+            ProduitDTO nestedDTO = new ProduitDTO();
+            nestedDTO.setId(vente.getProduit().getId());
+            venteDTO.setProduit(nestedDTO);
+        } else {
+            venteDTO.setProduit(null);
+        }
+        if (vente.getCommande() != null) {
+            CommandeDTO nestedDTO = new CommandeDTO();
+            nestedDTO.setId(vente.getCommande().getId());
+            venteDTO.setCommande(nestedDTO);
+        } else {
+            venteDTO.setCommande(null);
+        }
         return venteDTO;
     }
 
     private Vente mapToEntity(final VenteDTO venteDTO, final Vente vente) {
         vente.setQuantite(venteDTO.getQuantite());
         vente.setTotal(venteDTO.getTotal());
-        final Produit produit = venteDTO.getProduit() == null ? null : produitRepository.findById(venteDTO.getProduit())
+        final Produit produit = (venteDTO.getProduit() == null || venteDTO.getProduit().getId() == null) ? null : produitRepository.findById(venteDTO.getProduit().getId())
                 .orElseThrow(() -> new NotFoundException("produit not found"));
         vente.setProduit(produit);
-        final Commande commande = venteDTO.getCommande() == null ? null : commandeRepository.findById(venteDTO.getCommande())
+        final Commande commande = (venteDTO.getCommande() == null || venteDTO.getCommande().getId() == null) ? null : commandeRepository.findById(venteDTO.getCommande().getId())
                 .orElseThrow(() -> new NotFoundException("commande not found"));
         vente.setCommande(commande);
         return vente;

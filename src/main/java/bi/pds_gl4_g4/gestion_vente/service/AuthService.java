@@ -1,17 +1,7 @@
 package bi.pds_gl4_g4.gestion_vente.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import bi.pds_gl4_g4.gestion_vente.exception.BadRequestException;
-import bi.pds_gl4_g4.gestion_vente.model.AuthResponse;
-import bi.pds_gl4_g4.gestion_vente.model.LoginRequest;
-import bi.pds_gl4_g4.gestion_vente.model.RegisterRequest;
-import bi.pds_gl4_g4.gestion_vente.model.TokenRefreshRequest;
-import bi.pds_gl4_g4.gestion_vente.model.TokenRefreshResponse;
-import bi.pds_gl4_g4.gestion_vente.security.CustomUserDetailsService;
-import bi.pds_gl4_g4.gestion_vente.security.JwtUtil;
-import bi.pds_gl4_g4.gestion_vente.security.refreshtoken.RefreshToken;
-import bi.pds_gl4_g4.gestion_vente.security.refreshtoken.RefreshTokenService;
+import java.util.HashSet;
+import java.util.Set;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -21,8 +11,15 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.HashSet;
-import java.util.Set;
+import bi.pds_gl4_g4.gestion_vente.domain.Role;
+import bi.pds_gl4_g4.gestion_vente.exception.BadRequestException;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.model.AuthResponse;
+import bi.pds_gl4_g4.gestion_vente.model.LoginRequest;
+import bi.pds_gl4_g4.gestion_vente.model.RegisterRequest;
+import bi.pds_gl4_g4.gestion_vente.security.CustomUserDetailsService;
+import bi.pds_gl4_g4.gestion_vente.security.JwtUtil;
 
 @Service
 @RequiredArgsConstructor

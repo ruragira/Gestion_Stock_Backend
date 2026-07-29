@@ -1,5 +1,6 @@
 // package bi.pds_gl4_g4.gestion_vente.config;
 
+<<<<<<< HEAD
 // import bi.pds_gl4_g4.gestion_vente.exception.BadRequestException;
 // import bi.pds_gl4_g4.gestion_vente.exception.ResourceNotFoundException;
 // import bi.pds_gl4_g4.gestion_vente.security.refreshtoken.TokenRefreshException;
@@ -16,6 +17,19 @@
 // import java.util.List;
 // import java.util.Map;
 // import java.util.stream.Collectors;
+=======
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import bi.pds_gl4_g4.gestion_vente.exception.BadRequestException;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+>>>>>>> main
 
 // @RestControllerAdvice
 // public class GlobalExceptionHandler {

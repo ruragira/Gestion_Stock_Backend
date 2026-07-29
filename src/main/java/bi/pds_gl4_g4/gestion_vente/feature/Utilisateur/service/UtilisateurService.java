@@ -1,16 +1,18 @@
 package bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service
@@ -38,17 +40,19 @@ public class UtilisateurService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final UtilisateurDTO utilisateurDTO) {
+    public UtilisateurDTO create(final UtilisateurDTO utilisateurDTO) {
         final Utilisateur utilisateur = new Utilisateur();
         mapToEntity(utilisateurDTO, utilisateur);
-        return utilisateurRepository.save(utilisateur).getId();
+        final Utilisateur saved = utilisateurRepository.save(utilisateur);
+        return mapToDTO(saved, new UtilisateurDTO());
     }
 
-    public void update(final Integer id, final UtilisateurDTO utilisateurDTO) {
+    public UtilisateurDTO update(final Integer id, final UtilisateurDTO utilisateurDTO) {
         final Utilisateur utilisateur = utilisateurRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(utilisateurDTO, utilisateur);
-        utilisateurRepository.save(utilisateur);
+        final Utilisateur saved = utilisateurRepository.save(utilisateur);
+        return mapToDTO(saved, new UtilisateurDTO());
     }
 
     public void delete(final Integer id) {

@@ -1,10 +1,14 @@
 package bi.pds_gl4_g4.gestion_vente.feature.produits.entity;
 
-import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
+import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
+
 import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.vente.entity.Vente;
 import bi.pds_gl4_g4.gestion_vente.feature.achat.entity.Achat;
 import bi.pds_gl4_g4.gestion_vente.feature.categorie.entity.Categorie;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
+import bi.pds_gl4_g4.gestion_vente.feature.vente.entity.Vente;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -15,10 +19,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.Data;
-
-import java.math.BigDecimal;
-import java.util.HashSet;
-import java.util.Set;
 
 
 @Data

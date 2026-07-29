@@ -1,12 +1,14 @@
 package bi.pds_gl4_g4.gestion_vente.feature.stock.dto;
 
-import jakarta.validation.constraints.NotNull;
-import lombok.Data;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.dto.ProduitDTO;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
-@Data
+import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class StockDTO {
 
     private Integer id;
@@ -19,13 +21,51 @@ public class StockDTO {
     private LocalDate dateExpiration;
 
     @NotNull
-    private Integer produit;
+    private ProduitDTO produit;
 
-    public StockDTO(Integer quantiteInitiale, @NotNull Integer quantite, LocalDate dateExpiration) {
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private UtilisateurDTO utilisateur;
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(final Integer id) {
+        this.id = id;
+    }
+
+    public OffsetDateTime getDateEntree() {
+        return dateEntree;
+    }
+
+    public void setDateEntree(final OffsetDateTime dateEntree) {
+        this.dateEntree = dateEntree;
+    }
+
+    public Integer getQuantiteInitiale() {
+        return quantiteInitiale;
+    }
+
+    public void setQuantiteInitiale(final Integer quantiteInitiale) {
         this.quantiteInitiale = quantiteInitiale;
         this.quantite = quantite;
         this.dateExpiration = dateExpiration;
     }
 
-    
+    public ProduitDTO getProduit() {
+        return produit;
+    }
+
+    public void setProduit(final ProduitDTO produit) {
+        this.produit = produit;
+    }
+
+    public UtilisateurDTO getUtilisateur() {
+        return utilisateur;
+    }
+
+    public void setUtilisateur(final UtilisateurDTO utilisateur) {
+        this.utilisateur = utilisateur;
+    }
+
 }

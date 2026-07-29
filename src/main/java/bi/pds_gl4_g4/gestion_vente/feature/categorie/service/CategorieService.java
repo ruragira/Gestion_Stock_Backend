@@ -1,14 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.categorie.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.categorie.entity.Categorie;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCategorie;
-import bi.pds_gl4_g4.gestion_vente.feature.categorie.dto.CategorieDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.categorie.repository.CategorieRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCategorie;
+import bi.pds_gl4_g4.gestion_vente.feature.categorie.dto.CategorieDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.categorie.entity.Categorie;
+import bi.pds_gl4_g4.gestion_vente.feature.categorie.repository.CategorieRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service
@@ -36,17 +38,19 @@ public class CategorieService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final CategorieDTO categorieDTO) {
+    public CategorieDTO create(final CategorieDTO categorieDTO) {
         final Categorie categorie = new Categorie();
         mapToEntity(categorieDTO, categorie);
-        return categorieRepository.save(categorie).getId();
+        final Categorie saved = categorieRepository.save(categorie);
+        return mapToDTO(saved, new CategorieDTO());
     }
 
-    public void update(final Integer id, final CategorieDTO categorieDTO) {
+    public CategorieDTO update(final Integer id, final CategorieDTO categorieDTO) {
         final Categorie categorie = categorieRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(categorieDTO, categorie);
-        categorieRepository.save(categorie);
+        final Categorie saved = categorieRepository.save(categorie);
+        return mapToDTO(saved, new CategorieDTO());
     }
 
     public void delete(final Integer id) {

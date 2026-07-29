@@ -1,14 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.client.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.client.entity.Client;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteClient;
-import bi.pds_gl4_g4.gestion_vente.feature.client.dto.ClientDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.client.repository.ClientRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteClient;
+import bi.pds_gl4_g4.gestion_vente.feature.client.dto.ClientDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.client.entity.Client;
+import bi.pds_gl4_g4.gestion_vente.feature.client.repository.ClientRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service
@@ -36,17 +38,19 @@ public class ClientService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final ClientDTO clientDTO) {
+    public ClientDTO create(final ClientDTO clientDTO) {
         final Client client = new Client();
         mapToEntity(clientDTO, client);
-        return clientRepository.save(client).getId();
+        final Client saved = clientRepository.save(client);
+        return mapToDTO(saved, new ClientDTO());
     }
 
-    public void update(final Integer id, final ClientDTO clientDTO) {
+    public ClientDTO update(final Integer id, final ClientDTO clientDTO) {
         final Client client = clientRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(clientDTO, client);
-        clientRepository.save(client);
+        final Client saved = clientRepository.save(client);
+        return mapToDTO(saved, new ClientDTO());
     }
 
     public void delete(final Integer id) {

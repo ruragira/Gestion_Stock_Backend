@@ -1,22 +1,27 @@
 package bi.pds_gl4_g4.gestion_vente.feature.commande.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.client.entity.Client;
-import bi.pds_gl4_g4.gestion_vente.feature.commande.entity.Commande;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteClient;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCommande;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
-import bi.pds_gl4_g4.gestion_vente.feature.commande.dto.CommandeDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.client.repository.ClientRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.commande.repository.CommandeRepository;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
-import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
+import bi.pds_gl4_g4.gestion_vente.feature.client.dto.ClientDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteClient;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteCommande;
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.client.entity.Client;
+import bi.pds_gl4_g4.gestion_vente.feature.client.repository.ClientRepository;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.dto.CommandeDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.entity.Commande;
+import bi.pds_gl4_g4.gestion_vente.feature.commande.repository.CommandeRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
+import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
 
 
 @Service
@@ -50,17 +55,22 @@ public class CommandeService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final CommandeDTO commandeDTO) {
+    public CommandeDTO create(final CommandeDTO commandeDTO) {
         final Commande commande = new Commande();
         mapToEntity(commandeDTO, commande);
-        return commandeRepository.save(commande).getId();
+        String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
+        Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
+        commande.setUtilisateur(currentUtilisateur);
+        final Commande saved = commandeRepository.save(commande);
+        return mapToDTO(saved, new CommandeDTO());
     }
 
-    public void update(final Integer id, final CommandeDTO commandeDTO) {
+    public CommandeDTO update(final Integer id, final CommandeDTO commandeDTO) {
         final Commande commande = commandeRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(commandeDTO, commande);
-        commandeRepository.save(commande);
+        final Commande saved = commandeRepository.save(commande);
+        return mapToDTO(saved, new CommandeDTO());
     }
 
     public void delete(final Integer id) {
@@ -75,8 +85,20 @@ public class CommandeService {
         commandeDTO.setDate(commande.getDate());
         commandeDTO.setTotal(commande.getTotal());
         commandeDTO.setTotalPaye(commande.getTotalPaye());
-        commandeDTO.setClient(commande.getClient() == null ? null : commande.getClient().getId());
-        commandeDTO.setUtilisateur(commande.getUtilisateur() == null ? null : commande.getUtilisateur().getId());
+        if (commande.getClient() != null) {
+            ClientDTO nestedDTO = new ClientDTO();
+            nestedDTO.setId(commande.getClient().getId());
+            commandeDTO.setClient(nestedDTO);
+        } else {
+            commandeDTO.setClient(null);
+        }
+        if (commande.getUtilisateur() != null) {
+            UtilisateurDTO nestedDTO = new UtilisateurDTO();
+            nestedDTO.setId(commande.getUtilisateur().getId());
+            commandeDTO.setUtilisateur(nestedDTO);
+        } else {
+            commandeDTO.setUtilisateur(null);
+        }
         return commandeDTO;
     }
 
@@ -84,12 +106,9 @@ public class CommandeService {
         commande.setDate(commandeDTO.getDate());
         commande.setTotal(commandeDTO.getTotal());
         commande.setTotalPaye(commandeDTO.getTotalPaye());
-        final Client client = commandeDTO.getClient() == null ? null : clientRepository.findById(commandeDTO.getClient())
+        final Client client = (commandeDTO.getClient() == null || commandeDTO.getClient().getId() == null) ? null : clientRepository.findById(commandeDTO.getClient().getId())
                 .orElseThrow(() -> new NotFoundException("client not found"));
         commande.setClient(client);
-        final Utilisateur utilisateur = commandeDTO.getUtilisateur() == null ? null : utilisateurRepository.findById(commandeDTO.getUtilisateur())
-                .orElseThrow(() -> new NotFoundException("utilisateur not found"));
-        commande.setUtilisateur(utilisateur);
         return commande;
     }
 

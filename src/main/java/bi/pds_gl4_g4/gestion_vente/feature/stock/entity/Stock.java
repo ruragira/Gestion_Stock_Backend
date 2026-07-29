@@ -1,5 +1,10 @@
 package bi.pds_gl4_g4.gestion_vente.feature.stock.entity;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.util.HashSet;
+import java.util.Set;
+
 import bi.pds_gl4_g4.gestion_vente.domain.Requisition;
 import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
 import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
@@ -12,10 +17,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import java.time.LocalDate;
-import java.time.OffsetDateTime;
-import java.util.HashSet;
-import java.util.Set;
 
 
 @Entity

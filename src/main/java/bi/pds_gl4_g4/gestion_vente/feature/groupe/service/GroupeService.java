@@ -1,14 +1,16 @@
 package bi.pds_gl4_g4.gestion_vente.feature.groupe.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.groupe.entity.Groupe;
-import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteGroupe;
-import bi.pds_gl4_g4.gestion_vente.feature.groupe.dto.GroupeDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.groupe.repository.GroupeRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteGroupe;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.dto.GroupeDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.entity.Groupe;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.repository.GroupeRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service
@@ -36,17 +38,19 @@ public class GroupeService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final GroupeDTO groupeDTO) {
+    public GroupeDTO create(final GroupeDTO groupeDTO) {
         final Groupe groupe = new Groupe();
         mapToEntity(groupeDTO, groupe);
-        return groupeRepository.save(groupe).getId();
+        final Groupe saved = groupeRepository.save(groupe);
+        return mapToDTO(saved, new GroupeDTO());
     }
 
-    public void update(final Integer id, final GroupeDTO groupeDTO) {
+    public GroupeDTO update(final Integer id, final GroupeDTO groupeDTO) {
         final Groupe groupe = groupeRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(groupeDTO, groupe);
-        groupeRepository.save(groupe);
+        final Groupe saved = groupeRepository.save(groupe);
+        return mapToDTO(saved, new GroupeDTO());
     }
 
     public void delete(final Integer id) {

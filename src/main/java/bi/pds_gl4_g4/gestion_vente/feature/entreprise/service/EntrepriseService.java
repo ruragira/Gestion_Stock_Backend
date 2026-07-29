@@ -1,12 +1,14 @@
 package bi.pds_gl4_g4.gestion_vente.feature.entreprise.service;
 
-import bi.pds_gl4_g4.gestion_vente.feature.entreprise.entity.Entreprise;
-import bi.pds_gl4_g4.gestion_vente.feature.entreprise.dto.EntrepriseDTO;
-import bi.pds_gl4_g4.gestion_vente.feature.entreprise.repository.EntrepriseRepository;
-import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import java.util.List;
+
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import bi.pds_gl4_g4.gestion_vente.feature.entreprise.dto.EntrepriseDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.entreprise.entity.Entreprise;
+import bi.pds_gl4_g4.gestion_vente.feature.entreprise.repository.EntrepriseRepository;
+import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 
 
 @Service
@@ -31,17 +33,19 @@ public class EntrepriseService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final EntrepriseDTO entrepriseDTO) {
+    public EntrepriseDTO create(final EntrepriseDTO entrepriseDTO) {
         final Entreprise entreprise = new Entreprise();
         mapToEntity(entrepriseDTO, entreprise);
-        return entrepriseRepository.save(entreprise).getId();
+        final Entreprise saved = entrepriseRepository.save(entreprise);
+        return mapToDTO(saved, new EntrepriseDTO());
     }
 
-    public void update(final Integer id, final EntrepriseDTO entrepriseDTO) {
+    public EntrepriseDTO update(final Integer id, final EntrepriseDTO entrepriseDTO) {
         final Entreprise entreprise = entrepriseRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(entrepriseDTO, entreprise);
-        entrepriseRepository.save(entreprise);
+        final Entreprise saved = entrepriseRepository.save(entreprise);
+        return mapToDTO(saved, new EntrepriseDTO());
     }
 
     public void delete(final Integer id) {

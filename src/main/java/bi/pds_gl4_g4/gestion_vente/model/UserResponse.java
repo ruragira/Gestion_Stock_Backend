@@ -1,11 +1,11 @@
 package bi.pds_gl4_g4.gestion_vente.model;
 
+import java.time.Instant;
+import java.util.Set;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-
-import java.time.Instant;
-import java.util.Set;
 
 @Data
 @Builder

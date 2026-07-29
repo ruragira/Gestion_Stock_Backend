@@ -1,14 +1,23 @@
 package bi.pds_gl4_g4.gestion_vente.feature.fournisseur.controller;
 
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.dto.FournisseurDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.fournisseur.service.FournisseurService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
-import java.util.List;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = "/api/fournisseurs", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -33,17 +42,17 @@ public class FournisseurResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createFournisseur(
+    public ResponseEntity<FournisseurDTO> createFournisseur(
             @RequestBody @Valid final FournisseurDTO fournisseurDTO) {
-        final Integer createdId = fournisseurService.create(fournisseurDTO);
+        final FournisseurDTO createdId = fournisseurService.create(fournisseurDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateFournisseur(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<FournisseurDTO> updateFournisseur(@PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final FournisseurDTO fournisseurDTO) {
-        fournisseurService.update(id, fournisseurDTO);
-        return ResponseEntity.ok(id);
+        final FournisseurDTO updatedDto = fournisseurService.update(id, fournisseurDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")

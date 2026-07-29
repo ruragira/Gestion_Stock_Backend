@@ -1,17 +1,20 @@
 package bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.dto;
 
-import jakarta.validation.constraints.NotNull;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.groupe.dto.GroupeDTO;
 
+import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class UtilisateurGroupesDTO {
 
     private Integer id;
 
-    @NotNull
-    private Integer utilisateur;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private UtilisateurDTO utilisateur;
 
     @NotNull
-    private Integer groupe;
+    private GroupeDTO groupe;
 
     public Integer getId() {
         return id;
@@ -21,19 +24,19 @@ public class UtilisateurGroupesDTO {
         this.id = id;
     }
 
-    public Integer getUtilisateur() {
+    public UtilisateurDTO getUtilisateur() {
         return utilisateur;
     }
 
-    public void setUtilisateur(final Integer utilisateur) {
+    public void setUtilisateur(final UtilisateurDTO utilisateur) {
         this.utilisateur = utilisateur;
     }
 
-    public Integer getGroupe() {
+    public GroupeDTO getGroupe() {
         return groupe;
     }
 
-    public void setGroupe(final Integer groupe) {
+    public void setGroupe(final GroupeDTO groupe) {
         this.groupe = groupe;
     }
 

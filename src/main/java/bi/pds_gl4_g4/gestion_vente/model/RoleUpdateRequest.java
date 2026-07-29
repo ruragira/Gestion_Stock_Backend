@@ -1,11 +1,12 @@
 package bi.pds_gl4_g4.gestion_vente.model;
 
 
-import bi.pds_gl4_g4.gestion_vente.domain.Role;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 
 import java.util.Set;
+
+import bi.pds_gl4_g4.gestion_vente.feature.requisition.entity.domain.Role;
 
 @Data
 public class RoleUpdateRequest {

@@ -1,17 +1,18 @@
 package bi.pds_gl4_g4.gestion_vente.service;
 
-import bi.pds_gl4_g4.gestion_vente.domain.Role;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
-import bi.pds_gl4_g4.gestion_vente.exception.ResourceNotFoundException;
-import bi.pds_gl4_g4.gestion_vente.model.UserResponse;
-import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import bi.pds_gl4_g4.gestion_vente.domain.Role;
+import bi.pds_gl4_g4.gestion_vente.exception.ResourceNotFoundException;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRepository;
+import bi.pds_gl4_g4.gestion_vente.model.UserResponse;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor

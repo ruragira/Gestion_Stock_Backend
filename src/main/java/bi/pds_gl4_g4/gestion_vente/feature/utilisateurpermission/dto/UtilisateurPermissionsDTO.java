@@ -1,17 +1,20 @@
 package bi.pds_gl4_g4.gestion_vente.feature.utilisateurpermission.dto;
 
-import jakarta.validation.constraints.NotNull;
+import bi.pds_gl4_g4.gestion_vente.feature.permission.dto.PermissionDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.dto.UtilisateurDTO;
 
+import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class UtilisateurPermissionsDTO {
 
     private Integer id;
 
-    @NotNull
-    private Integer utilisateur;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private UtilisateurDTO utilisateur;
 
     @NotNull
-    private Integer permission;
+    private PermissionDTO permission;
 
     public Integer getId() {
         return id;
@@ -21,19 +24,19 @@ public class UtilisateurPermissionsDTO {
         this.id = id;
     }
 
-    public Integer getUtilisateur() {
+    public UtilisateurDTO getUtilisateur() {
         return utilisateur;
     }
 
-    public void setUtilisateur(final Integer utilisateur) {
+    public void setUtilisateur(final UtilisateurDTO utilisateur) {
         this.utilisateur = utilisateur;
     }
 
-    public Integer getPermission() {
+    public PermissionDTO getPermission() {
         return permission;
     }
 
-    public void setPermission(final Integer permission) {
+    public void setPermission(final PermissionDTO permission) {
         this.permission = permission;
     }
 

@@ -1,14 +1,23 @@
 package bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.controller;
 
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.dto.UtilisateurGroupesDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.utilisateurgroupe.service.UtilisateurGroupesService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
-import java.util.List;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = "/api/utilisateurGroupess", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -33,18 +42,18 @@ public class UtilisateurGroupesResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<Integer> createUtilisateurGroupes(
+    public ResponseEntity<UtilisateurGroupesDTO> createUtilisateurGroupes(
             @RequestBody @Valid final UtilisateurGroupesDTO utilisateurGroupesDTO) {
-        final Integer createdId = utilisateurGroupesService.create(utilisateurGroupesDTO);
+        final UtilisateurGroupesDTO createdId = utilisateurGroupesService.create(utilisateurGroupesDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateUtilisateurGroupes(
+    public ResponseEntity<UtilisateurGroupesDTO> updateUtilisateurGroupes(
             @PathVariable(name = "id") final Integer id,
             @RequestBody @Valid final UtilisateurGroupesDTO utilisateurGroupesDTO) {
-        utilisateurGroupesService.update(id, utilisateurGroupesDTO);
-        return ResponseEntity.ok(id);
+        final UtilisateurGroupesDTO updatedDto = utilisateurGroupesService.update(id, utilisateurGroupesDTO);
+        return ResponseEntity.ok(updatedDto);
     }
 
     @DeleteMapping("/{id}")
