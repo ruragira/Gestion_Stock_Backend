@@ -18,6 +18,7 @@ import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRep
 import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
 import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
 import bi.pds_gl4_g4.gestion_vente.feature.stock.dto.StockDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.dto.InStockDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
 import bi.pds_gl4_g4.gestion_vente.feature.stock.repository.StockRepository;
 import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
@@ -55,12 +56,17 @@ public class StockService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public StockDTO create(final StockDTO stockDTO) {
+    public StockDTO create(final InStockDTO stockDTO) {
         final Stock stock = new Stock();
         mapToEntity(stockDTO, stock);
         String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
         Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
         stock.setUtilisateur(currentUtilisateur);
+        final Produit produit = (stockDTO.getProduit() == null) ? null : produitRepository.findById(stockDTO.getProduit())
+                .orElseThrow(() -> new NotFoundException("produit not found"));
+        stock.setQuantiteInitiale(stockDTO.getQuantiteInitiale());
+        produit.setQuantite(produit.getQuantite() + stockDTO.getQuantite());
+        produitRepository.save(produit);
         final Stock saved = stockRepository.save(stock);
         return mapToDTO(saved, new StockDTO());
     }
@@ -109,6 +115,17 @@ public class StockService {
         stock.setQuantite(stockDTO.getQuantite());
         stock.setDateExpiration(stockDTO.getDateExpiration());
         final Produit produit = (stockDTO.getProduit() == null || stockDTO.getProduit().getId() == null) ? null : produitRepository.findById(stockDTO.getProduit().getId())
+                .orElseThrow(() -> new NotFoundException("produit not found"));
+        stock.setProduit(produit);
+        return stock;
+    }
+
+    private Stock mapToEntity(final InStockDTO stockDTO, final Stock stock) {
+        stock.setDateEntree(stockDTO.getDateEntree());
+        stock.setQuantiteInitiale(stockDTO.getQuantiteInitiale());
+        stock.setQuantite(stockDTO.getQuantite());
+        stock.setDateExpiration(stockDTO.getDateExpiration());
+        final Produit produit = (stockDTO.getProduit() == null) ? null : produitRepository.findById(stockDTO.getProduit())
                 .orElseThrow(() -> new NotFoundException("produit not found"));
         stock.setProduit(produit);
         return stock;

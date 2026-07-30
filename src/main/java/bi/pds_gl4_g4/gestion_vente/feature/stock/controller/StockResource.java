@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bi.pds_gl4_g4.gestion_vente.feature.stock.dto.StockDTO;
+import bi.pds_gl4_g4.gestion_vente.feature.stock.dto.InStockDTO;
 import bi.pds_gl4_g4.gestion_vente.feature.stock.service.StockService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
@@ -41,7 +42,7 @@ public class StockResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<StockDTO> createStock(@RequestBody @Valid final StockDTO stockDTO) {
+    public ResponseEntity<StockDTO> createStock(@RequestBody @Valid final InStockDTO stockDTO) {
         final StockDTO createdId = stockService.create(stockDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
