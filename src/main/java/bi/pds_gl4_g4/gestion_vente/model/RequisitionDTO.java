@@ -17,15 +17,12 @@ public class RequisitionDTO {
     @NotNull
     private Integer quantite;
 
-    @NotNull
-    private OffsetDateTime date;
+    private OffsetDateTime date = OffsetDateTime.now();
 
     @NotNull
     private StockDTO stock;
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private UtilisateurDTO utilisateur;
-
-
 
 }

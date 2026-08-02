@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bi.pds_gl4_g4.gestion_vente.model.RequisitionDTO;
+import bi.pds_gl4_g4.gestion_vente.model.InRequisitionDTO;
 import bi.pds_gl4_g4.gestion_vente.service.RequisitionService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
@@ -42,15 +43,13 @@ public class RequisitionResource {
 
     @PostMapping
     @ApiResponse(responseCode = "201")
-    public ResponseEntity<RequisitionDTO> createRequisition(
-            @RequestBody @Valid final RequisitionDTO requisitionDTO) {
+    public ResponseEntity<RequisitionDTO> createRequisition(@RequestBody @Valid final InRequisitionDTO requisitionDTO) {
         final RequisitionDTO createdId = requisitionService.create(requisitionDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<RequisitionDTO> updateRequisition(@PathVariable(name = "id") final Integer id,
-            @RequestBody @Valid final RequisitionDTO requisitionDTO) {
+    public ResponseEntity<RequisitionDTO> updateRequisition(@PathVariable(name = "id") final Integer id, @RequestBody @Valid final RequisitionDTO requisitionDTO) {
         final RequisitionDTO updatedDto = requisitionService.update(id, requisitionDTO);
         return ResponseEntity.ok(updatedDto);
     }

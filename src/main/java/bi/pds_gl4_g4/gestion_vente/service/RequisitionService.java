@@ -10,6 +10,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import bi.pds_gl4_g4.gestion_vente.domain.Requisition;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.entity.Produit;
+import bi.pds_gl4_g4.gestion_vente.feature.produits.repository.ProduitRepository;
 import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteStock;
 import bi.pds_gl4_g4.gestion_vente.events.BeforeDeleteUtilisateur;
 import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.entity.Utilisateur;
@@ -17,6 +19,7 @@ import bi.pds_gl4_g4.gestion_vente.feature.Utilisateur.repository.UtilisateurRep
 import bi.pds_gl4_g4.gestion_vente.feature.stock.entity.Stock;
 import bi.pds_gl4_g4.gestion_vente.feature.stock.repository.StockRepository;
 import bi.pds_gl4_g4.gestion_vente.model.RequisitionDTO;
+import bi.pds_gl4_g4.gestion_vente.model.InRequisitionDTO;
 import bi.pds_gl4_g4.gestion_vente.repos.RequisitionRepository;
 import bi.pds_gl4_g4.gestion_vente.util.NotFoundException;
 import bi.pds_gl4_g4.gestion_vente.util.ReferencedException;
@@ -28,13 +31,18 @@ public class RequisitionService {
     private final RequisitionRepository requisitionRepository;
     private final StockRepository stockRepository;
     private final UtilisateurRepository utilisateurRepository;
+    private final ProduitRepository produitRepository;
 
-    public RequisitionService(final RequisitionRepository requisitionRepository,
-            final StockRepository stockRepository,
-            final UtilisateurRepository utilisateurRepository) {
+    public RequisitionService(
+        final RequisitionRepository requisitionRepository,
+        final StockRepository stockRepository,
+        final UtilisateurRepository utilisateurRepository,
+        final ProduitRepository produitRepository
+    ) {
         this.requisitionRepository = requisitionRepository;
         this.stockRepository = stockRepository;
         this.utilisateurRepository = utilisateurRepository;
+        this.produitRepository = produitRepository;
     }
 
     public List<RequisitionDTO> findAll() {
@@ -50,13 +58,25 @@ public class RequisitionService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public RequisitionDTO create(final RequisitionDTO requisitionDTO) {
+    public RequisitionDTO create(final InRequisitionDTO requisitionDTO) {
         final Requisition requisition = new Requisition();
         mapToEntity(requisitionDTO, requisition);
         String username = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
         Utilisateur currentUtilisateur = utilisateurRepository.findByUsername(username).orElseThrow(NotFoundException::new);
         requisition.setUtilisateur(currentUtilisateur);
         final Requisition saved = requisitionRepository.save(requisition);
+
+        final Stock stock = (requisitionDTO.getStock() == null) ? null : stockRepository.findById(requisitionDTO.getStock())
+                .orElseThrow(() -> new NotFoundException("stock not found"));
+        final Produit produit = (stock.getProduit() == null) ? null : produitRepository.findById(stock.getProduit().getId())
+                .orElseThrow(() -> new NotFoundException("produit not found"));
+        produit.setQuantite(produit.getQuantite() + requisitionDTO.getQuantite());
+        stock.setQuantite(stock.getQuantite() - requisitionDTO.getQuantite());
+        if(stock.getQuantite() < 0) {
+            throw new NotFoundException("Stock insufisant, il n'en reste que " + stock.getQuantite() + " en stock");
+        }
+        produitRepository.save(produit);
+        stockRepository.save(stock);
         return mapToDTO(saved, new RequisitionDTO());
     }
 
@@ -74,8 +94,7 @@ public class RequisitionService {
         requisitionRepository.delete(requisition);
     }
 
-    private RequisitionDTO mapToDTO(final Requisition requisition,
-            final RequisitionDTO requisitionDTO) {
+    private RequisitionDTO mapToDTO(final Requisition requisition, final RequisitionDTO requisitionDTO) {
         requisitionDTO.setId(requisition.getId());
         requisitionDTO.setQuantite(requisition.getQuantite());
         requisitionDTO.setDate(requisition.getDate());
@@ -96,11 +115,19 @@ public class RequisitionService {
         return requisitionDTO;
     }
 
-    private Requisition mapToEntity(final RequisitionDTO requisitionDTO,
-            final Requisition requisition) {
+    private Requisition mapToEntity(final RequisitionDTO requisitionDTO, final Requisition requisition) {
         requisition.setQuantite(requisitionDTO.getQuantite());
         requisition.setDate(requisitionDTO.getDate());
         final Stock stock = (requisitionDTO.getStock() == null || requisitionDTO.getStock().getId() == null) ? null : stockRepository.findById(requisitionDTO.getStock().getId())
+                .orElseThrow(() -> new NotFoundException("stock not found"));
+        requisition.setStock(stock);
+        return requisition;
+    }
+
+    private Requisition mapToEntity(final InRequisitionDTO requisitionDTO, final Requisition requisition) {
+        requisition.setQuantite(requisitionDTO.getQuantite());
+        requisition.setDate(requisitionDTO.getDate());
+        final Stock stock = (requisitionDTO.getStock() == null) ? null : stockRepository.findById(requisitionDTO.getStock())
                 .orElseThrow(() -> new NotFoundException("stock not found"));
         requisition.setStock(stock);
         return requisition;
