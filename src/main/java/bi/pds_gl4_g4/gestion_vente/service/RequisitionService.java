@@ -91,6 +91,12 @@ public class RequisitionService {
     public void delete(final Integer id) {
         final Requisition requisition = requisitionRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
+        final Stock stock = requisition.getStock();
+        stock.setQuantite(stock.getQuantite() + requisition.getQuantite());
+        final Produit produit = stock.getProduit();
+        produit.setQuantite(produit.getQuantite() - requisition.getQuantite());
+        stockRepository.save(stock);
+        produitRepository.save(produit);
         requisitionRepository.delete(requisition);
     }
 
